@@ -110,6 +110,106 @@
         ]
       }
     },
+    "@@rules_nixpkgs_cc~//extensions:cc.bzl%cc_configure": {
+      "general": {
+        "bzlTransitiveDigest": "xkdSTqtZY4gnHUCzIq5Jj3ppvfI9R4HbjMEkFBV4g4o=",
+        "usagesDigest": "PxGY+900FvSjVqLvoOJKTesWAej1fkZ1eoJggkyHl7I=",
+        "recordedFileInputs": {},
+        "recordedDirentsInputs": {},
+        "envVariables": {},
+        "generatedRepoSpecs": {
+          "nixpkgs_config_cc_info": {
+            "bzlFile": "@@rules_nixpkgs_core~//:nixpkgs.bzl",
+            "ruleClassName": "_nixpkgs_package",
+            "attributes": {
+              "unmangled_name": "nixpkgs_config_cc_info",
+              "attribute_path": "",
+              "nix_file": "@@rules_nixpkgs_cc~//:cc.nix",
+              "nix_file_deps": {},
+              "nix_file_content": "",
+              "nix_license_path": "",
+              "repositories": {
+                "@@rules_nixpkgs_cc~//extensions:nixpkgs": "'@@rules_nixpkgs_core~~nix_repo~nixpkgs//:nixpkgs'"
+              },
+              "build_file_content": "exports_files(['CC_TOOLCHAIN_INFO'])",
+              "nixopts": [
+                "--argstr",
+                "ccType",
+                "ccTypeDefault",
+                "--argstr",
+                "ccLang",
+                "c++",
+                "--argstr",
+                "ccStd",
+                "c++0x"
+              ],
+              "quiet": false,
+              "fail_not_supported": true
+            }
+          },
+          "nixpkgs_config_cc": {
+            "bzlFile": "@@rules_nixpkgs_cc~//:cc.bzl",
+            "ruleClassName": "_nixpkgs_cc_toolchain_config",
+            "attributes": {
+              "cc_toolchain_info": "@@rules_nixpkgs_cc~~cc_configure~nixpkgs_config_cc_info//:CC_TOOLCHAIN_INFO",
+              "fail_not_supported": true,
+              "cross_cpu": ""
+            }
+          },
+          "nixpkgs_config_cc_toolchains": {
+            "bzlFile": "@@rules_nixpkgs_cc~//:cc.bzl",
+            "ruleClassName": "_nixpkgs_cc_toolchain",
+            "attributes": {
+              "cc_toolchain_config": "nixpkgs_config_cc",
+              "exec_constraints": [],
+              "target_constraints": [],
+              "cross_cpu": ""
+            }
+          }
+        },
+        "moduleExtensionMetadata": {
+          "explicitRootModuleDirectDeps": [
+            "nixpkgs_config_cc",
+            "nixpkgs_config_cc_toolchains"
+          ],
+          "explicitRootModuleDirectDevDeps": [],
+          "useAllRepos": "NO",
+          "reproducible": false
+        },
+        "recordedRepoMappingEntries": [
+          [
+            "",
+            "nixpkgs",
+            "rules_nixpkgs_core~~nix_repo~nixpkgs"
+          ],
+          [
+            "rules_nixpkgs_cc~",
+            "bazel_skylib",
+            "bazel_skylib~"
+          ],
+          [
+            "rules_nixpkgs_cc~",
+            "bazel_tools",
+            "bazel_tools"
+          ],
+          [
+            "rules_nixpkgs_cc~",
+            "rules_nixpkgs_cc",
+            "rules_nixpkgs_cc~"
+          ],
+          [
+            "rules_nixpkgs_cc~",
+            "rules_nixpkgs_core",
+            "rules_nixpkgs_core~"
+          ],
+          [
+            "rules_nixpkgs_core~",
+            "bazel_skylib",
+            "bazel_skylib~"
+          ]
+        ]
+      }
+    },
     "@@rules_nixpkgs_core~//extensions:repository.bzl%nix_repo": {
       "general": {
         "bzlTransitiveDigest": "PItKe/CU0Y9haqOJVsLAaDpyYGTm1UsDJ8mWLUFXp+0=",
