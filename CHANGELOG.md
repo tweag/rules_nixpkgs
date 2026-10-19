@@ -9,6 +9,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 ### Changed
 
 - Moved the cc toolchain templates and configuration from `rules_nixpkgs_core` into `rules_nixpkgs_cc`.
+- `rules_nixpkgs_rust` now requires `rules_rust` >= 0.76.2. `nixpkgs_rust_configure` declares `cargo_toolchain`, `clippy_toolchain` and `rustdoc_toolchain` next to the Rust toolchain, replacing the deprecated `cargo`, `clippy_driver` and `rust_doc` attributes of `rust_toolchain`, and `rust_analyzer_toolchain` now gets the standard library sources from `rustPlatform.rustLibSrc`.
+- The Rust example and tests only run in bzlmod mode, as `rules_rust` dropped WORKSPACE support in 0.71.0.
 
 ## [0.14.2] - 2026-11-27
 

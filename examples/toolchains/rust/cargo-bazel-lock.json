@@ -1,1203 +1,400 @@
 {
-  "checksum": "ac2aab1eb352740cc75cf730ffbb6b9ffc41e2c75a82be6b319fe8747e6761ab",
+  "checksum": "67d9f9e041793808bbc18b5dd80768076fbc8c7b1e2330965c309092955b552a",
   "crates": {
     "autocfg 1.1.0": {
-      "name": "autocfg",
-      "version": "1.1.0",
-      "package_url": "https://github.com/cuviper/autocfg",
+      "common_attrs": {"edition": "2015"},
+      "license": "Apache-2.0 OR MIT",
       "repository": {
         "Http": {
-          "url": "https://static.crates.io/crates/autocfg/1.1.0/download",
-          "sha256": "d468802bab17cbc0cc575e9b053f41e72aa36bfa6b7f55e3529ffa43161b97fa"
+          "sha256": "d468802bab17cbc0cc575e9b053f41e72aa36bfa6b7f55e3529ffa43161b97fa",
+          "url": "https://static.crates.io/crates/autocfg/1.1.0/download"
         }
       },
       "targets": [
         {
-          "Library": {
-            "crate_name": "autocfg",
-            "crate_root": "src/lib.rs",
-            "srcs": {
-              "allow_empty": true,
-              "include": [
-                "**/*.rs"
-              ]
-            }
-          }
+          "Library": {"crate_name": "autocfg", "crate_root": "src/lib.rs"}
         }
-      ],
-      "library_target_name": "autocfg",
-      "common_attrs": {
-        "compile_data_glob": [
-          "**"
-        ],
-        "edition": "2015",
-        "version": "1.1.0"
-      },
-      "license": "Apache-2.0 OR MIT",
-      "license_ids": [
-        "Apache-2.0",
-        "MIT"
-      ],
-      "license_file": "LICENSE-APACHE"
+      ]
     },
     "bitflags 1.3.2": {
-      "name": "bitflags",
-      "version": "1.3.2",
-      "package_url": "https://github.com/bitflags/bitflags",
+      "common_attrs": {
+        "crate_features": ["default"],
+        "edition": "2018"
+      },
+      "license": "MIT/Apache-2.0",
       "repository": {
         "Http": {
-          "url": "https://static.crates.io/crates/bitflags/1.3.2/download",
-          "sha256": "bef38d45163c2f1dde094a7dfd33ccf595c92905c8f8f4fdc18d06fb1037718a"
+          "sha256": "bef38d45163c2f1dde094a7dfd33ccf595c92905c8f8f4fdc18d06fb1037718a",
+          "url": "https://static.crates.io/crates/bitflags/1.3.2/download"
         }
       },
       "targets": [
         {
-          "Library": {
-            "crate_name": "bitflags",
-            "crate_root": "src/lib.rs",
-            "srcs": {
-              "allow_empty": true,
-              "include": [
-                "**/*.rs"
-              ]
-            }
-          }
+          "Library": {"crate_name": "bitflags", "crate_root": "src/lib.rs"}
         }
-      ],
-      "library_target_name": "bitflags",
-      "common_attrs": {
-        "compile_data_glob": [
-          "**"
-        ],
-        "crate_features": {
-          "common": [
-            "default"
-          ],
-          "selects": {}
-        },
-        "edition": "2018",
-        "version": "1.3.2"
-      },
-      "license": "MIT/Apache-2.0",
-      "license_ids": [
-        "Apache-2.0",
-        "MIT"
-      ],
-      "license_file": "LICENSE-APACHE"
+      ]
     },
     "cc 1.0.79": {
-      "name": "cc",
-      "version": "1.0.79",
-      "package_url": "https://github.com/rust-lang/cc-rs",
+      "common_attrs": {"edition": "2018"},
+      "license": "MIT OR Apache-2.0",
       "repository": {
         "Http": {
-          "url": "https://static.crates.io/crates/cc/1.0.79/download",
-          "sha256": "50d30906286121d95be3d479533b458f87493b30a4b5f79a607db8f5d11aa91f"
+          "sha256": "50d30906286121d95be3d479533b458f87493b30a4b5f79a607db8f5d11aa91f",
+          "url": "https://static.crates.io/crates/cc/1.0.79/download"
         }
       },
       "targets": [
         {
-          "Library": {
-            "crate_name": "cc",
-            "crate_root": "src/lib.rs",
-            "srcs": {
-              "allow_empty": true,
-              "include": [
-                "**/*.rs"
-              ]
-            }
-          }
+          "Library": {"crate_name": "cc", "crate_root": "src/lib.rs"}
+        },
+        {
+          "Binary": {"crate_name": "gcc-shim", "crate_root": "src/bin/gcc-shim.rs"}
         }
-      ],
-      "library_target_name": "cc",
-      "common_attrs": {
-        "compile_data_glob": [
-          "**"
-        ],
-        "edition": "2018",
-        "version": "1.0.79"
-      },
-      "license": "MIT OR Apache-2.0",
-      "license_ids": [
-        "Apache-2.0",
-        "MIT"
-      ],
-      "license_file": "LICENSE-APACHE"
+      ]
     },
     "cfg-if 1.0.0": {
-      "name": "cfg-if",
-      "version": "1.0.0",
-      "package_url": "https://github.com/alexcrichton/cfg-if",
+      "common_attrs": {"edition": "2018"},
+      "license": "MIT/Apache-2.0",
       "repository": {
         "Http": {
-          "url": "https://static.crates.io/crates/cfg-if/1.0.0/download",
-          "sha256": "baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd"
+          "sha256": "baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd",
+          "url": "https://static.crates.io/crates/cfg-if/1.0.0/download"
         }
       },
       "targets": [
         {
-          "Library": {
-            "crate_name": "cfg_if",
-            "crate_root": "src/lib.rs",
-            "srcs": {
-              "allow_empty": true,
-              "include": [
-                "**/*.rs"
-              ]
-            }
-          }
+          "Library": {"crate_name": "cfg_if", "crate_root": "src/lib.rs"}
         }
-      ],
-      "library_target_name": "cfg_if",
-      "common_attrs": {
-        "compile_data_glob": [
-          "**"
-        ],
-        "edition": "2018",
-        "version": "1.0.0"
-      },
-      "license": "MIT/Apache-2.0",
-      "license_ids": [
-        "Apache-2.0",
-        "MIT"
-      ],
-      "license_file": "LICENSE-APACHE"
+      ]
     },
     "direct-cargo-bazel-deps 0.0.1": {
-      "name": "direct-cargo-bazel-deps",
-      "version": "0.0.1",
-      "package_url": null,
+      "common_attrs": {
+        "deps": [
+          {"id": "openssl 0.10.45", "target": "openssl"}
+        ],
+        "edition": "2018"
+      },
       "repository": null,
       "targets": [
         {
-          "Library": {
-            "crate_name": "direct_cargo_bazel_deps",
-            "crate_root": ".direct_cargo_bazel_deps.rs",
-            "srcs": {
-              "allow_empty": true,
-              "include": [
-                "**/*.rs"
-              ]
-            }
-          }
+          "Library": {"crate_name": "direct_cargo_bazel_deps", "crate_root": ".direct_cargo_bazel_deps.rs"}
         }
-      ],
-      "library_target_name": "direct_cargo_bazel_deps",
-      "common_attrs": {
-        "compile_data_glob": [
-          "**"
-        ],
-        "deps": {
-          "common": [
-            {
-              "id": "openssl 0.10.45",
-              "target": "openssl"
-            }
-          ],
-          "selects": {}
-        },
-        "edition": "2018",
-        "version": "0.0.1"
-      },
-      "license": null,
-      "license_ids": [],
-      "license_file": null
+      ]
     },
     "foreign-types 0.3.2": {
-      "name": "foreign-types",
-      "version": "0.3.2",
-      "package_url": "https://github.com/sfackler/foreign-types",
+      "common_attrs": {
+        "deps": [
+          {"id": "foreign-types-shared 0.1.1", "target": "foreign_types_shared"}
+        ],
+        "edition": "2015"
+      },
+      "license": "MIT/Apache-2.0",
       "repository": {
         "Http": {
-          "url": "https://static.crates.io/crates/foreign-types/0.3.2/download",
-          "sha256": "f6f339eb8adc052cd2ca78910fda869aefa38d22d5cb648e6485e4d3fc06f3b1"
+          "sha256": "f6f339eb8adc052cd2ca78910fda869aefa38d22d5cb648e6485e4d3fc06f3b1",
+          "url": "https://static.crates.io/crates/foreign-types/0.3.2/download"
         }
       },
       "targets": [
         {
-          "Library": {
-            "crate_name": "foreign_types",
-            "crate_root": "src/lib.rs",
-            "srcs": {
-              "allow_empty": true,
-              "include": [
-                "**/*.rs"
-              ]
-            }
-          }
+          "Library": {"crate_name": "foreign_types", "crate_root": "src/lib.rs"}
         }
-      ],
-      "library_target_name": "foreign_types",
-      "common_attrs": {
-        "compile_data_glob": [
-          "**"
-        ],
-        "deps": {
-          "common": [
-            {
-              "id": "foreign-types-shared 0.1.1",
-              "target": "foreign_types_shared"
-            }
-          ],
-          "selects": {}
-        },
-        "edition": "2015",
-        "version": "0.3.2"
-      },
-      "license": "MIT/Apache-2.0",
-      "license_ids": [
-        "Apache-2.0",
-        "MIT"
-      ],
-      "license_file": "LICENSE-APACHE"
+      ]
     },
     "foreign-types-shared 0.1.1": {
-      "name": "foreign-types-shared",
-      "version": "0.1.1",
-      "package_url": "https://github.com/sfackler/foreign-types",
+      "common_attrs": {"edition": "2015"},
+      "license": "MIT/Apache-2.0",
       "repository": {
         "Http": {
-          "url": "https://static.crates.io/crates/foreign-types-shared/0.1.1/download",
-          "sha256": "00b0228411908ca8685dba7fc2cdd70ec9990a6e753e89b6ac91a84c40fbaf4b"
+          "sha256": "00b0228411908ca8685dba7fc2cdd70ec9990a6e753e89b6ac91a84c40fbaf4b",
+          "url": "https://static.crates.io/crates/foreign-types-shared/0.1.1/download"
         }
       },
       "targets": [
         {
-          "Library": {
-            "crate_name": "foreign_types_shared",
-            "crate_root": "src/lib.rs",
-            "srcs": {
-              "allow_empty": true,
-              "include": [
-                "**/*.rs"
-              ]
-            }
-          }
+          "Library": {"crate_name": "foreign_types_shared", "crate_root": "src/lib.rs"}
         }
-      ],
-      "library_target_name": "foreign_types_shared",
-      "common_attrs": {
-        "compile_data_glob": [
-          "**"
-        ],
-        "edition": "2015",
-        "version": "0.1.1"
-      },
-      "license": "MIT/Apache-2.0",
-      "license_ids": [
-        "Apache-2.0",
-        "MIT"
-      ],
-      "license_file": "LICENSE-APACHE"
+      ]
     },
     "libc 0.2.139": {
-      "name": "libc",
-      "version": "0.2.139",
-      "package_url": "https://github.com/rust-lang/libc",
+      "build_script_attrs": {},
+      "common_attrs": {
+        "crate_features": ["default", "std"],
+        "edition": "2015",
+        "extra_deps": [":build_script_build"]
+      },
+      "license": "MIT OR Apache-2.0",
       "repository": {
         "Http": {
-          "url": "https://static.crates.io/crates/libc/0.2.139/download",
-          "sha256": "201de327520df007757c1f0adce6e827fe8562fbc28bfd9c15571c66ca1f5f79"
+          "sha256": "201de327520df007757c1f0adce6e827fe8562fbc28bfd9c15571c66ca1f5f79",
+          "url": "https://static.crates.io/crates/libc/0.2.139/download"
         }
       },
       "targets": [
         {
-          "Library": {
-            "crate_name": "libc",
-            "crate_root": "src/lib.rs",
-            "srcs": {
-              "allow_empty": true,
-              "include": [
-                "**/*.rs"
-              ]
-            }
-          }
+          "Library": {"crate_name": "libc", "crate_root": "src/lib.rs"}
         },
         {
-          "BuildScript": {
-            "crate_name": "build_script_build",
-            "crate_root": "build.rs",
-            "srcs": {
-              "allow_empty": true,
-              "include": [
-                "**/*.rs"
-              ]
-            }
-          }
+          "BuildScript": {"crate_name": "build_script_build", "crate_root": "build.rs"}
         }
-      ],
-      "library_target_name": "libc",
-      "common_attrs": {
-        "compile_data_glob": [
-          "**"
-        ],
-        "crate_features": {
-          "common": [
-            "default",
-            "std"
-          ],
-          "selects": {}
-        },
-        "deps": {
-          "common": [
-            {
-              "id": "libc 0.2.139",
-              "target": "build_script_build"
-            }
-          ],
-          "selects": {}
-        },
-        "edition": "2015",
-        "version": "0.2.139"
-      },
-      "build_script_attrs": {
-        "compile_data_glob": [
-          "**"
-        ],
-        "data_glob": [
-          "**"
-        ]
-      },
-      "license": "MIT OR Apache-2.0",
-      "license_ids": [
-        "Apache-2.0",
-        "MIT"
-      ],
-      "license_file": "LICENSE-APACHE"
+      ]
     },
     "once_cell 1.17.0": {
-      "name": "once_cell",
-      "version": "1.17.0",
-      "package_url": "https://github.com/matklad/once_cell",
-      "repository": {
-        "Http": {
-          "url": "https://static.crates.io/crates/once_cell/1.17.0/download",
-          "sha256": "6f61fba1741ea2b3d6a1e3178721804bb716a68a6aeba1149b5d52e3d464ea66"
-        }
-      },
-      "targets": [
-        {
-          "Library": {
-            "crate_name": "once_cell",
-            "crate_root": "src/lib.rs",
-            "srcs": {
-              "allow_empty": true,
-              "include": [
-                "**/*.rs"
-              ]
-            }
-          }
-        }
-      ],
-      "library_target_name": "once_cell",
       "common_attrs": {
-        "compile_data_glob": [
-          "**"
-        ],
-        "crate_features": {
-          "common": [
-            "alloc",
-            "default",
-            "race",
-            "std"
-          ],
-          "selects": {}
-        },
-        "edition": "2021",
-        "version": "1.17.0"
+        "crate_features": ["alloc", "default", "race", "std"],
+        "edition": "2021"
       },
       "license": "MIT OR Apache-2.0",
-      "license_ids": [
-        "Apache-2.0",
-        "MIT"
-      ],
-      "license_file": "LICENSE-APACHE"
+      "repository": {
+        "Http": {
+          "sha256": "6f61fba1741ea2b3d6a1e3178721804bb716a68a6aeba1149b5d52e3d464ea66",
+          "url": "https://static.crates.io/crates/once_cell/1.17.0/download"
+        }
+      },
+      "targets": [
+        {
+          "Library": {"crate_name": "once_cell", "crate_root": "src/lib.rs"}
+        }
+      ]
     },
     "openssl 0.10.45": {
-      "name": "openssl",
-      "version": "0.10.45",
-      "package_url": "https://github.com/sfackler/rust-openssl",
-      "repository": {
-        "Http": {
-          "url": "https://static.crates.io/crates/openssl/0.10.45/download",
-          "sha256": "b102428fd03bc5edf97f62620f7298614c45cedf287c271e7ed450bbaf83f2e1"
-        }
-      },
-      "targets": [
-        {
-          "Library": {
-            "crate_name": "openssl",
-            "crate_root": "src/lib.rs",
-            "srcs": {
-              "allow_empty": true,
-              "include": [
-                "**/*.rs"
-              ]
-            }
-          }
-        },
-        {
-          "BuildScript": {
-            "crate_name": "build_script_build",
-            "crate_root": "build.rs",
-            "srcs": {
-              "allow_empty": true,
-              "include": [
-                "**/*.rs"
-              ]
-            }
-          }
-        }
-      ],
-      "library_target_name": "openssl",
-      "common_attrs": {
-        "compile_data_glob": [
-          "**"
-        ],
-        "crate_features": {
-          "common": [
-            "default"
-          ],
-          "selects": {}
-        },
-        "deps": {
-          "common": [
-            {
-              "id": "bitflags 1.3.2",
-              "target": "bitflags"
-            },
-            {
-              "id": "cfg-if 1.0.0",
-              "target": "cfg_if"
-            },
-            {
-              "id": "foreign-types 0.3.2",
-              "target": "foreign_types"
-            },
-            {
-              "id": "libc 0.2.139",
-              "target": "libc"
-            },
-            {
-              "id": "once_cell 1.17.0",
-              "target": "once_cell"
-            },
-            {
-              "id": "openssl 0.10.45",
-              "target": "build_script_build"
-            },
-            {
-              "id": "openssl-sys 0.9.80",
-              "target": "openssl_sys",
-              "alias": "ffi"
-            }
-          ],
-          "selects": {}
-        },
-        "edition": "2018",
-        "proc_macro_deps": {
-          "common": [
-            {
-              "id": "openssl-macros 0.1.0",
-              "target": "openssl_macros"
-            }
-          ],
-          "selects": {}
-        },
-        "version": "0.10.45"
-      },
       "build_script_attrs": {
-        "compile_data_glob": [
-          "**"
+        "link_deps": [
+          {"alias": "ffi", "id": "openssl-sys 0.9.80", "target": "openssl_sys"}
+        ]
+      },
+      "common_attrs": {
+        "crate_features": ["default"],
+        "deps": [
+          {"id": "bitflags 1.3.2", "target": "bitflags"},
+          {"id": "cfg-if 1.0.0", "target": "cfg_if"},
+          {"id": "foreign-types 0.3.2", "target": "foreign_types"},
+          {"id": "libc 0.2.139", "target": "libc"},
+          {"id": "once_cell 1.17.0", "target": "once_cell"},
+          {"alias": "ffi", "id": "openssl-sys 0.9.80", "target": "openssl_sys"}
         ],
-        "data_glob": [
-          "**"
-        ],
-        "link_deps": {
-          "common": [
-            {
-              "id": "openssl-sys 0.9.80",
-              "target": "openssl_sys",
-              "alias": "ffi"
-            }
-          ],
-          "selects": {}
-        }
+        "edition": "2018",
+        "extra_deps": [":build_script_build"],
+        "proc_macro_deps": [
+          {"id": "openssl-macros 0.1.0", "target": "openssl_macros"}
+        ]
       },
       "license": "Apache-2.0",
-      "license_ids": [
-        "Apache-2.0"
-      ],
-      "license_file": "LICENSE"
+      "repository": {
+        "Http": {
+          "sha256": "b102428fd03bc5edf97f62620f7298614c45cedf287c271e7ed450bbaf83f2e1",
+          "url": "https://static.crates.io/crates/openssl/0.10.45/download"
+        }
+      },
+      "targets": [
+        {
+          "Library": {"crate_name": "openssl", "crate_root": "src/lib.rs"}
+        },
+        {
+          "BuildScript": {"crate_name": "build_script_build", "crate_root": "build.rs"}
+        }
+      ]
     },
     "openssl-macros 0.1.0": {
-      "name": "openssl-macros",
-      "version": "0.1.0",
-      "package_url": null,
-      "repository": {
-        "Http": {
-          "url": "https://static.crates.io/crates/openssl-macros/0.1.0/download",
-          "sha256": "b501e44f11665960c7e7fcf062c7d96a14ade4aa98116c004b2e37b5be7d736c"
-        }
-      },
-      "targets": [
-        {
-          "ProcMacro": {
-            "crate_name": "openssl_macros",
-            "crate_root": "src/lib.rs",
-            "srcs": {
-              "allow_empty": true,
-              "include": [
-                "**/*.rs"
-              ]
-            }
-          }
-        }
-      ],
-      "library_target_name": "openssl_macros",
       "common_attrs": {
-        "compile_data_glob": [
-          "**"
+        "deps": [
+          {"id": "proc-macro2 1.0.50", "target": "proc_macro2"},
+          {"id": "quote 1.0.23", "target": "quote"},
+          {"id": "syn 1.0.107", "target": "syn"}
         ],
-        "deps": {
-          "common": [
-            {
-              "id": "proc-macro2 1.0.50",
-              "target": "proc_macro2"
-            },
-            {
-              "id": "quote 1.0.23",
-              "target": "quote"
-            },
-            {
-              "id": "syn 1.0.107",
-              "target": "syn"
-            }
-          ],
-          "selects": {}
-        },
-        "edition": "2018",
-        "version": "0.1.0"
+        "edition": "2018"
       },
       "license": "MIT/Apache-2.0",
-      "license_ids": [
-        "Apache-2.0",
-        "MIT"
-      ],
-      "license_file": "LICENSE-APACHE"
-    },
-    "openssl-sys 0.9.80": {
-      "name": "openssl-sys",
-      "version": "0.9.80",
-      "package_url": "https://github.com/sfackler/rust-openssl",
       "repository": {
         "Http": {
-          "url": "https://static.crates.io/crates/openssl-sys/0.9.80/download",
-          "sha256": "23bbbf7854cd45b83958ebe919f0e8e516793727652e27fda10a8384cfc790b7"
+          "sha256": "b501e44f11665960c7e7fcf062c7d96a14ade4aa98116c004b2e37b5be7d736c",
+          "url": "https://static.crates.io/crates/openssl-macros/0.1.0/download"
         }
       },
       "targets": [
         {
-          "Library": {
-            "crate_name": "openssl_sys",
-            "crate_root": "src/lib.rs",
-            "srcs": {
-              "allow_empty": true,
-              "include": [
-                "**/*.rs"
-              ]
-            }
-          }
-        },
-        {
-          "BuildScript": {
-            "crate_name": "build_script_main",
-            "crate_root": "build/main.rs",
-            "srcs": {
-              "allow_empty": true,
-              "include": [
-                "**/*.rs"
-              ]
-            }
-          }
+          "ProcMacro": {"crate_name": "openssl_macros", "crate_root": "src/lib.rs"}
         }
-      ],
-      "library_target_name": "openssl_sys",
-      "common_attrs": {
-        "compile_data_glob": [
-          "**"
-        ],
-        "data": {
-          "common": [
-            "@openssl-static//:lib"
-          ],
-          "selects": {}
-        },
-        "deps": {
-          "common": [
-            {
-              "id": "libc 0.2.139",
-              "target": "libc"
-            },
-            {
-              "id": "openssl-sys 0.9.80",
-              "target": "build_script_main"
-            }
-          ],
-          "selects": {}
-        },
-        "edition": "2015",
-        "rustc_flags": {
-          "common": [
-            "-Lexternal/openssl-static/lib"
-          ],
-          "selects": {}
-        },
-        "version": "0.9.80"
-      },
+      ]
+    },
+    "openssl-sys 0.9.80": {
       "build_script_attrs": {
-        "compile_data_glob": [
-          "**"
-        ],
-        "data": {
-          "common": [
-            "@openssl-static//:include",
-            "@openssl-static//:lib"
-          ],
-          "selects": {}
-        },
-        "data_glob": [
-          "**"
-        ],
         "deps": {
           "common": [
-            {
-              "id": "autocfg 1.1.0",
-              "target": "autocfg"
-            },
-            {
-              "id": "cc 1.0.79",
-              "target": "cc"
-            },
-            {
-              "id": "pkg-config 0.3.26",
-              "target": "pkg_config"
-            }
+            {"id": "autocfg 1.1.0", "target": "autocfg"},
+            {"id": "cc 1.0.79", "target": "cc"},
+            {"id": "pkg-config 0.3.26", "target": "pkg_config"}
           ],
           "selects": {
             "cfg(target_env = \"msvc\")": [
-              {
-                "id": "vcpkg 0.2.15",
-                "target": "vcpkg"
-              }
+              {"id": "vcpkg 0.2.15", "target": "vcpkg"}
             ]
           }
         },
-        "build_script_env": {
-          "common": {
-            "OPENSSL_INCLUDE_DIR": "../openssl-static/include",
-            "OPENSSL_LIB_DIR": "../openssl-static/lib",
-            "OPENSSL_STATIC": "1"
-          },
-          "selects": {}
-        },
         "links": "openssl"
       },
+      "common_attrs": {
+        "deps": [
+          {"id": "libc 0.2.139", "target": "libc"}
+        ],
+        "edition": "2015",
+        "extra_deps": [":build_script_main"]
+      },
       "license": "MIT",
-      "license_ids": [
-        "MIT"
-      ],
-      "license_file": "LICENSE-MIT"
+      "repository": {
+        "Http": {
+          "sha256": "23bbbf7854cd45b83958ebe919f0e8e516793727652e27fda10a8384cfc790b7",
+          "url": "https://static.crates.io/crates/openssl-sys/0.9.80/download"
+        }
+      },
+      "targets": [
+        {
+          "Library": {"crate_name": "openssl_sys", "crate_root": "src/lib.rs"}
+        },
+        {
+          "BuildScript": {"crate_name": "build_script_main", "crate_root": "build/main.rs"}
+        }
+      ]
     },
     "pkg-config 0.3.26": {
-      "name": "pkg-config",
-      "version": "0.3.26",
-      "package_url": "https://github.com/rust-lang/pkg-config-rs",
+      "common_attrs": {"edition": "2015"},
+      "license": "MIT OR Apache-2.0",
       "repository": {
         "Http": {
-          "url": "https://static.crates.io/crates/pkg-config/0.3.26/download",
-          "sha256": "6ac9a59f73473f1b8d852421e59e64809f025994837ef743615c6d0c5b305160"
+          "sha256": "6ac9a59f73473f1b8d852421e59e64809f025994837ef743615c6d0c5b305160",
+          "url": "https://static.crates.io/crates/pkg-config/0.3.26/download"
         }
       },
       "targets": [
         {
-          "Library": {
-            "crate_name": "pkg_config",
-            "crate_root": "src/lib.rs",
-            "srcs": {
-              "allow_empty": true,
-              "include": [
-                "**/*.rs"
-              ]
-            }
-          }
+          "Library": {"crate_name": "pkg_config", "crate_root": "src/lib.rs"}
         }
-      ],
-      "library_target_name": "pkg_config",
-      "common_attrs": {
-        "compile_data_glob": [
-          "**"
-        ],
-        "edition": "2015",
-        "version": "0.3.26"
-      },
-      "license": "MIT OR Apache-2.0",
-      "license_ids": [
-        "Apache-2.0",
-        "MIT"
-      ],
-      "license_file": "LICENSE-APACHE"
+      ]
     },
     "proc-macro2 1.0.50": {
-      "name": "proc-macro2",
-      "version": "1.0.50",
-      "package_url": "https://github.com/dtolnay/proc-macro2",
+      "build_script_attrs": {},
+      "common_attrs": {
+        "crate_features": ["default", "proc-macro"],
+        "deps": [
+          {"id": "unicode-ident 1.0.6", "target": "unicode_ident"}
+        ],
+        "edition": "2018",
+        "extra_deps": [":build_script_build"]
+      },
+      "license": "MIT OR Apache-2.0",
       "repository": {
         "Http": {
-          "url": "https://static.crates.io/crates/proc-macro2/1.0.50/download",
-          "sha256": "6ef7d57beacfaf2d8aee5937dab7b7f28de3cb8b1828479bb5de2a7106f2bae2"
+          "sha256": "6ef7d57beacfaf2d8aee5937dab7b7f28de3cb8b1828479bb5de2a7106f2bae2",
+          "url": "https://static.crates.io/crates/proc-macro2/1.0.50/download"
         }
       },
       "targets": [
         {
-          "Library": {
-            "crate_name": "proc_macro2",
-            "crate_root": "src/lib.rs",
-            "srcs": {
-              "allow_empty": true,
-              "include": [
-                "**/*.rs"
-              ]
-            }
-          }
+          "Library": {"crate_name": "proc_macro2", "crate_root": "src/lib.rs"}
         },
         {
-          "BuildScript": {
-            "crate_name": "build_script_build",
-            "crate_root": "build.rs",
-            "srcs": {
-              "allow_empty": true,
-              "include": [
-                "**/*.rs"
-              ]
-            }
-          }
+          "BuildScript": {"crate_name": "build_script_build", "crate_root": "build.rs"}
         }
-      ],
-      "library_target_name": "proc_macro2",
-      "common_attrs": {
-        "compile_data_glob": [
-          "**"
-        ],
-        "crate_features": {
-          "common": [
-            "default",
-            "proc-macro"
-          ],
-          "selects": {}
-        },
-        "deps": {
-          "common": [
-            {
-              "id": "proc-macro2 1.0.50",
-              "target": "build_script_build"
-            },
-            {
-              "id": "unicode-ident 1.0.6",
-              "target": "unicode_ident"
-            }
-          ],
-          "selects": {}
-        },
-        "edition": "2018",
-        "version": "1.0.50"
-      },
-      "build_script_attrs": {
-        "compile_data_glob": [
-          "**"
-        ],
-        "data_glob": [
-          "**"
-        ]
-      },
-      "license": "MIT OR Apache-2.0",
-      "license_ids": [
-        "Apache-2.0",
-        "MIT"
-      ],
-      "license_file": "LICENSE-APACHE"
+      ]
     },
     "quote 1.0.23": {
-      "name": "quote",
-      "version": "1.0.23",
-      "package_url": "https://github.com/dtolnay/quote",
+      "build_script_attrs": {},
+      "common_attrs": {
+        "crate_features": ["default", "proc-macro"],
+        "deps": [
+          {"id": "proc-macro2 1.0.50", "target": "proc_macro2"}
+        ],
+        "edition": "2018",
+        "extra_deps": [":build_script_build"]
+      },
+      "license": "MIT OR Apache-2.0",
       "repository": {
         "Http": {
-          "url": "https://static.crates.io/crates/quote/1.0.23/download",
-          "sha256": "8856d8364d252a14d474036ea1358d63c9e6965c8e5c1885c18f73d70bff9c7b"
+          "sha256": "8856d8364d252a14d474036ea1358d63c9e6965c8e5c1885c18f73d70bff9c7b",
+          "url": "https://static.crates.io/crates/quote/1.0.23/download"
         }
       },
       "targets": [
         {
-          "Library": {
-            "crate_name": "quote",
-            "crate_root": "src/lib.rs",
-            "srcs": {
-              "allow_empty": true,
-              "include": [
-                "**/*.rs"
-              ]
-            }
-          }
+          "Library": {"crate_name": "quote", "crate_root": "src/lib.rs"}
         },
         {
-          "BuildScript": {
-            "crate_name": "build_script_build",
-            "crate_root": "build.rs",
-            "srcs": {
-              "allow_empty": true,
-              "include": [
-                "**/*.rs"
-              ]
-            }
-          }
+          "BuildScript": {"crate_name": "build_script_build", "crate_root": "build.rs"}
         }
-      ],
-      "library_target_name": "quote",
-      "common_attrs": {
-        "compile_data_glob": [
-          "**"
-        ],
-        "crate_features": {
-          "common": [
-            "default",
-            "proc-macro"
-          ],
-          "selects": {}
-        },
-        "deps": {
-          "common": [
-            {
-              "id": "proc-macro2 1.0.50",
-              "target": "proc_macro2"
-            },
-            {
-              "id": "quote 1.0.23",
-              "target": "build_script_build"
-            }
-          ],
-          "selects": {}
-        },
-        "edition": "2018",
-        "version": "1.0.23"
-      },
-      "build_script_attrs": {
-        "compile_data_glob": [
-          "**"
-        ],
-        "data_glob": [
-          "**"
-        ]
-      },
-      "license": "MIT OR Apache-2.0",
-      "license_ids": [
-        "Apache-2.0",
-        "MIT"
-      ],
-      "license_file": "LICENSE-APACHE"
+      ]
     },
     "syn 1.0.107": {
-      "name": "syn",
-      "version": "1.0.107",
-      "package_url": "https://github.com/dtolnay/syn",
-      "repository": {
-        "Http": {
-          "url": "https://static.crates.io/crates/syn/1.0.107/download",
-          "sha256": "1f4064b5b16e03ae50984a5a8ed5d4f8803e6bc1fd170a3cda91a1be4b18e3f5"
-        }
-      },
-      "targets": [
-        {
-          "Library": {
-            "crate_name": "syn",
-            "crate_root": "src/lib.rs",
-            "srcs": {
-              "allow_empty": true,
-              "include": [
-                "**/*.rs"
-              ]
-            }
-          }
-        },
-        {
-          "BuildScript": {
-            "crate_name": "build_script_build",
-            "crate_root": "build.rs",
-            "srcs": {
-              "allow_empty": true,
-              "include": [
-                "**/*.rs"
-              ]
-            }
-          }
-        }
-      ],
-      "library_target_name": "syn",
+      "build_script_attrs": {},
       "common_attrs": {
-        "compile_data_glob": [
-          "**"
+        "crate_features": ["clone-impls", "default", "derive", "full", "parsing", "printing", "proc-macro", "quote"],
+        "deps": [
+          {"id": "proc-macro2 1.0.50", "target": "proc_macro2"},
+          {"id": "quote 1.0.23", "target": "quote"},
+          {"id": "unicode-ident 1.0.6", "target": "unicode_ident"}
         ],
-        "crate_features": {
-          "common": [
-            "clone-impls",
-            "default",
-            "derive",
-            "full",
-            "parsing",
-            "printing",
-            "proc-macro",
-            "quote"
-          ],
-          "selects": {}
-        },
-        "deps": {
-          "common": [
-            {
-              "id": "proc-macro2 1.0.50",
-              "target": "proc_macro2"
-            },
-            {
-              "id": "quote 1.0.23",
-              "target": "quote"
-            },
-            {
-              "id": "syn 1.0.107",
-              "target": "build_script_build"
-            },
-            {
-              "id": "unicode-ident 1.0.6",
-              "target": "unicode_ident"
-            }
-          ],
-          "selects": {}
-        },
         "edition": "2018",
-        "version": "1.0.107"
-      },
-      "build_script_attrs": {
-        "compile_data_glob": [
-          "**"
-        ],
-        "data_glob": [
-          "**"
-        ]
+        "extra_deps": [":build_script_build"]
       },
       "license": "MIT OR Apache-2.0",
-      "license_ids": [
-        "Apache-2.0",
-        "MIT"
-      ],
-      "license_file": "LICENSE-APACHE"
+      "repository": {
+        "Http": {
+          "sha256": "1f4064b5b16e03ae50984a5a8ed5d4f8803e6bc1fd170a3cda91a1be4b18e3f5",
+          "url": "https://static.crates.io/crates/syn/1.0.107/download"
+        }
+      },
+      "targets": [
+        {
+          "Library": {"crate_name": "syn", "crate_root": "src/lib.rs"}
+        },
+        {
+          "BuildScript": {"crate_name": "build_script_build", "crate_root": "build.rs"}
+        }
+      ]
     },
     "unicode-ident 1.0.6": {
-      "name": "unicode-ident",
-      "version": "1.0.6",
-      "package_url": "https://github.com/dtolnay/unicode-ident",
+      "common_attrs": {"edition": "2018"},
+      "license": "(MIT OR Apache-2.0) AND Unicode-DFS-2016",
       "repository": {
         "Http": {
-          "url": "https://static.crates.io/crates/unicode-ident/1.0.6/download",
-          "sha256": "84a22b9f218b40614adcb3f4ff08b703773ad44fa9423e4e0d346d5db86e4ebc"
+          "sha256": "84a22b9f218b40614adcb3f4ff08b703773ad44fa9423e4e0d346d5db86e4ebc",
+          "url": "https://static.crates.io/crates/unicode-ident/1.0.6/download"
         }
       },
       "targets": [
         {
-          "Library": {
-            "crate_name": "unicode_ident",
-            "crate_root": "src/lib.rs",
-            "srcs": {
-              "allow_empty": true,
-              "include": [
-                "**/*.rs"
-              ]
-            }
-          }
+          "Library": {"crate_name": "unicode_ident", "crate_root": "src/lib.rs"}
         }
-      ],
-      "library_target_name": "unicode_ident",
-      "common_attrs": {
-        "compile_data_glob": [
-          "**"
-        ],
-        "edition": "2018",
-        "version": "1.0.6"
-      },
-      "license": "(MIT OR Apache-2.0) AND Unicode-DFS-2016",
-      "license_ids": [
-        "Apache-2.0",
-        "MIT",
-        "Unicode-DFS-2016"
-      ],
-      "license_file": "LICENSE-APACHE"
+      ]
     },
     "vcpkg 0.2.15": {
-      "name": "vcpkg",
-      "version": "0.2.15",
-      "package_url": "https://github.com/mcgoo/vcpkg-rs",
+      "common_attrs": {"edition": "2015"},
+      "license": "MIT/Apache-2.0",
       "repository": {
         "Http": {
-          "url": "https://static.crates.io/crates/vcpkg/0.2.15/download",
-          "sha256": "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
+          "sha256": "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426",
+          "url": "https://static.crates.io/crates/vcpkg/0.2.15/download"
         }
       },
       "targets": [
         {
-          "Library": {
-            "crate_name": "vcpkg",
-            "crate_root": "src/lib.rs",
-            "srcs": {
-              "allow_empty": true,
-              "include": [
-                "**/*.rs"
-              ]
-            }
-          }
+          "Library": {"crate_name": "vcpkg", "crate_root": "src/lib.rs"}
         }
-      ],
-      "library_target_name": "vcpkg",
-      "common_attrs": {
-        "compile_data_glob": [
-          "**"
-        ],
-        "edition": "2015",
-        "version": "0.2.15"
-      },
-      "license": "MIT/Apache-2.0",
-      "license_ids": [
-        "Apache-2.0",
-        "MIT"
-      ],
-      "license_file": "LICENSE-APACHE"
+      ]
     }
   },
-  "binary_crates": [],
-  "workspace_members": {
-    "direct-cargo-bazel-deps 0.0.1": ""
-  },
-  "conditions": {
-    "aarch64-apple-darwin": [
-      "aarch64-apple-darwin"
-    ],
-    "aarch64-apple-ios": [
-      "aarch64-apple-ios"
-    ],
-    "aarch64-apple-ios-sim": [
-      "aarch64-apple-ios-sim"
-    ],
-    "aarch64-linux-android": [
-      "aarch64-linux-android"
-    ],
-    "aarch64-pc-windows-msvc": [
-      "aarch64-pc-windows-msvc"
-    ],
-    "aarch64-unknown-fuchsia": [
-      "aarch64-unknown-fuchsia"
-    ],
-    "aarch64-unknown-linux-gnu": [
-      "aarch64-unknown-linux-gnu"
-    ],
-    "aarch64-unknown-nixos-gnu": [
-      "aarch64-unknown-nixos-gnu"
-    ],
-    "aarch64-unknown-nto-qnx710": [
-      "aarch64-unknown-nto-qnx710"
-    ],
-    "aarch64-unknown-uefi": [
-      "aarch64-unknown-uefi"
-    ],
-    "arm-unknown-linux-gnueabi": [
-      "arm-unknown-linux-gnueabi"
-    ],
-    "armv7-linux-androideabi": [
-      "armv7-linux-androideabi"
-    ],
-    "armv7-unknown-linux-gnueabi": [
-      "armv7-unknown-linux-gnueabi"
-    ],
-    "cfg(target_env = \"msvc\")": [
-      "aarch64-pc-windows-msvc",
-      "i686-pc-windows-msvc",
-      "x86_64-pc-windows-msvc"
-    ],
-    "i686-apple-darwin": [
-      "i686-apple-darwin"
-    ],
-    "i686-linux-android": [
-      "i686-linux-android"
-    ],
-    "i686-pc-windows-msvc": [
-      "i686-pc-windows-msvc"
-    ],
-    "i686-unknown-freebsd": [
-      "i686-unknown-freebsd"
-    ],
-    "i686-unknown-linux-gnu": [
-      "i686-unknown-linux-gnu"
-    ],
-    "powerpc-unknown-linux-gnu": [
-      "powerpc-unknown-linux-gnu"
-    ],
-    "riscv32imc-unknown-none-elf": [
-      "riscv32imc-unknown-none-elf"
-    ],
-    "riscv64gc-unknown-none-elf": [
-      "riscv64gc-unknown-none-elf"
-    ],
-    "s390x-unknown-linux-gnu": [
-      "s390x-unknown-linux-gnu"
-    ],
-    "thumbv7em-none-eabi": [
-      "thumbv7em-none-eabi"
-    ],
-    "thumbv8m.main-none-eabi": [
-      "thumbv8m.main-none-eabi"
-    ],
-    "wasm32-unknown-unknown": [
-      "wasm32-unknown-unknown"
-    ],
-    "x86_64-apple-darwin": [
-      "x86_64-apple-darwin"
-    ],
-    "x86_64-apple-ios": [
-      "x86_64-apple-ios"
-    ],
-    "x86_64-linux-android": [
-      "x86_64-linux-android"
-    ],
-    "x86_64-pc-windows-msvc": [
-      "x86_64-pc-windows-msvc"
-    ],
-    "x86_64-unknown-freebsd": [
-      "x86_64-unknown-freebsd"
-    ],
-    "x86_64-unknown-fuchsia": [
-      "x86_64-unknown-fuchsia"
-    ],
-    "x86_64-unknown-linux-gnu": [
-      "x86_64-unknown-linux-gnu"
-    ],
-    "x86_64-unknown-nixos-gnu": [
-      "x86_64-unknown-nixos-gnu"
-    ],
-    "x86_64-unknown-none": [
-      "x86_64-unknown-none"
-    ],
-    "x86_64-unknown-uefi": [
-      "x86_64-unknown-uefi"
-    ]
-  },
-  "direct_deps": [
-    "openssl 0.10.45"
-  ],
+  "direct_deps": ["openssl 0.10.45"],
   "direct_dev_deps": [],
-  "unused_patches": []
+  "inputs": {
+    "cargo_bazel_version": "0.18.0",
+    "cargo_config": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "cargo_lock": "sha256:5b724c933314cf7b101f67e62bfc64a770a5f2e0e1be346f783b770f8f65cb16",
+    "direct_packages": "sha256:47bc423ede20b22641e61c0b574bb789143da28ec723d083e71907d2a68ea7d7",
+    "manifests": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "resolution": "sha256:8f760c6e482640cc1cc60c0cd2c6963679d16fa677dd09621a48d734cbb5836e",
+    "resolver_version": "2",
+    "rustc_cfgs": "sha256:3f6a263245b2dd928c0d85e6abc85b96757cd7e8724eb57a266371400996e6d1",
+    "rustc_release": "sha256:9a3e5be0dedd1e280ed33d91c59c5303f3b0245766719d5ce34ef28c785805e9",
+    "supported_platform_triples": "sha256:048da302d3a7d2a6340881ed5b0a446b1e9074fc6ce66f8df427e7463262a047"
+  },
+  "workspace_members": {"direct-cargo-bazel-deps 0.0.1": ""}
 }
