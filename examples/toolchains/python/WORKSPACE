@@ -13,9 +13,9 @@ load("@io_tweag_rules_nixpkgs//nixpkgs:nixpkgs.bzl", "nixpkgs_git_repository")
 
 nixpkgs_git_repository(
     name = "nixpkgs",
-    # branch nixos-25.05
-    revision = "ac62194c3917d5f474c1a844b6fd6da2db95077d",
-    sha256 = "bf13a5324bc541eeda82fb97a80ba6326acc4fa91d6bac8f78fb309ce4a31e37",
+    # branch nixos-26.11
+    revision = "c8885d2a398f53541d10ffc942829889bb43c941",
+    sha256 = "fd3c135edd2f68ad1a9c082338c4850b0279cd03afe579cc5e0092803bd78524",
 )
 
 load("@io_tweag_rules_nixpkgs//nixpkgs:nixpkgs.bzl", "nixpkgs_cc_configure", "nixpkgs_python_configure")
