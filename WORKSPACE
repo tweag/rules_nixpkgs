@@ -28,7 +28,6 @@ docs_dependencies_2()
 
 load(
     "//nixpkgs:nixpkgs.bzl",
-    "nixpkgs_git_repository",
     "nixpkgs_package",
 )
 
