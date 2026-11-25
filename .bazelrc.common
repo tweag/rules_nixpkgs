@@ -1,8 +1,9 @@
 build --host_platform=@rules_nixpkgs_core//platforms:host
 
 # do not enable bzlmod by default
-common --noenable_bzlmod
+common --enable_workspace
 
+common:bzlmod --noenable_workspace
 common:bzlmod --enable_bzlmod
 common:bzlmod --experimental_isolated_extension_usages
 
