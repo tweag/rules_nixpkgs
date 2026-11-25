@@ -14,9 +14,9 @@ def docs_dependencies_1():
     maybe(
         http_archive,
         "rules_sh",
-        sha256 = "d668bb32f112ead69c58bde2cae62f6b8acefe759a8c95a2d80ff6a85af5ac5e",
-        strip_prefix = "rules_sh-0.3.0",
-        urls = ["https://github.com/tweag/rules_sh/archive/v0.3.0.tar.gz"],
+        sha256 = "f96b39c5a07d38424b48b5cc2e5f4b820f2877682a0488faa43f0948def95e28",
+        strip_prefix = "rules_sh-0.5.0",
+        urls = ["https://github.com/tweag/rules_sh/archive/v0.5.0.tar.gz"],
     )
 
     maybe(
