@@ -48,6 +48,7 @@
               bazel-buildtools
               cacert
               gcc
+              less
               nix
               git
               openssh
