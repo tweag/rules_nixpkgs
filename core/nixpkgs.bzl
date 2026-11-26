@@ -559,13 +559,20 @@ def _nixpkgs_package_impl(repository_ctx):
         repositories = {repository_ctx.attr.repository: "nixpkgs"}
 
     for repo in repositories.keys():
-        path = str(repository_ctx.path(repo).dirname) + "/nix-file-deps"
-        if repository_ctx.path(path).exists:
-            content = repository_ctx.read(path)
+        nix_file_deps = str(repository_ctx.path(repo).dirname) + "/nix-file-deps"
+        if repository_ctx.path(nix_file_deps).exists:
+            content = repository_ctx.read(nix_file_deps)
             for f in content.splitlines():
                 # Hack: this is to register all Nix files as dependencies
                 # of this rule (see issue #113)
-                repository_ctx.path(repo.relative(":{}".format(f)))
+                dep_path = repository_ctx.path(repo.relative(":{}".format(f)))
+                # `path(label)` implicitly watches the file only if
+                # `--incompatible_no_implicit_watch_label` is off. 
+                # That flag defaults to false in Bazel 7 (at least 7.6) and to 
+                # true in Bazel 8, so watch the file explicitly 
+                # (see tests/test_invalid_nixpkgs_package.sh).
+                if hasattr(repository_ctx, "watch"):
+                    repository_ctx.watch(dep_path)
 
     # If repositories is not set, leave empty so nix will fail
     # unless a pinned nixpkgs is set in the `nix_file` attribute.
