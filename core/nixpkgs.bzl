@@ -553,7 +553,7 @@ def _nixpkgs_package_impl(repository_ctx):
         "The NIX_PATH environment variable is not inherited."
     )
 
-    if repository and repositories or not repository and not repositories:
+    if bool(repository) == bool(repositories):
         fail("Specify one of 'repository' or 'repositories' (but not both).")
     elif repository:
         repositories = {repository_ctx.attr.repository: "nixpkgs"}
