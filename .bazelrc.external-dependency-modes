@@ -1,0 +1,5 @@
+common:workspace --enable_workspace
+common:workspace --noenable_bzlmod
+
+common:bzlmod --noenable_workspace
+common:bzlmod --enable_bzlmod

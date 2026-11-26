@@ -1,4 +1,5 @@
 import %workspace%/../../../.bazelrc.remote-cache
+import %workspace%/../../../.bazelrc.external-dependency-modes
 
 build --java_runtime_version=remotejdk_21
 

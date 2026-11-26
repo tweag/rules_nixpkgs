@@ -1,7 +1,5 @@
 import %workspace%/../../../.bazelrc.remote-cache
-
-# TODO(cb) migrate to bzlmod
-common --noenable_bzlmod
+import %workspace%/../../../.bazelrc.external-dependency-modes
 
 # merge env and action_env variables for action.run
 # (note, this is the default in Bazel 7)
