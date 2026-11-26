@@ -13,8 +13,10 @@ load("@io_bazel_rules_go//go/private:platforms.bzl", "PLATFORMS")
 def _is_bzlmod_enabled():
     """Determine whether bzlmod mode is enabled."""
     # If bzlmod is enabled, then `str(Label(...))` returns a canonical label,
-    # these start with `@@`.
-    return str(Label("@rules_nixpkgs_go//:go.bzl")).startswith("@@")
+    # these start with `@@`. Bazel 8 also prints `@@` in WORKSPACE mode, so
+    # additionally require the module-repo separator (`+` in Bazel 8, `~` in 7).
+    label = str(Label("@rules_nixpkgs_go//:go.bzl"))
+    return label.startswith("@@") and ("+" in label or "~" in label)
 
 RULES_GO = "rules_go" if _is_bzlmod_enabled() else "io_bazel_rules_go"
 
