@@ -17,6 +17,22 @@ load("@io_tweag_rules_nixpkgs//nixpkgs:repositories.bzl", "rules_nixpkgs_depende
 
 rules_nixpkgs_dependencies(toolchains = ['cc', 'java', 'posix', 'nodejs', 'python', 'rust'])
 
+# rules_java 8.x loads @compatibility_proxy at load time; it must be defined
+# before any .bzl that (transitively) loads @rules_java//java:defs.bzl.
+# The following invocations are needed to avoid dependency cycles.
+
+load("@rules_java//java:rules_java_deps.bzl", "rules_java_dependencies")
+
+rules_java_dependencies()
+
+load("@bazel_features//:deps.bzl", "bazel_features_deps")
+
+bazel_features_deps()
+
+load("@com_google_protobuf//bazel/private:proto_bazel_features.bzl", "proto_bazel_features")  # buildifier: disable=bzl-visibility
+
+proto_bazel_features(name = "proto_bazel_features")
+
 load("@rules_nixpkgs_docs//:dependencies_1.bzl", "docs_dependencies_1")
 
 docs_dependencies_1()
