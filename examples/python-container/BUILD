@@ -1,6 +1,6 @@
 load("@aspect_rules_py//py:defs.bzl", "py_image_layer")
-load("@rules_python//python:py_binary.bzl", "py_binary")
 load("@rules_oci//oci:defs.bzl", "oci_image")
+load("@rules_python//python:py_binary.bzl", "py_binary")
 
 package(default_visibility = ["//visibility:public"])
 
@@ -29,7 +29,4 @@ oci_image(
     base = ":python312_base_image",
     entrypoint = ["/oci_python_image/hello"],
     tars = [":layers"],
-    target_compatible_with = [
-        "@platforms//os:linux",
-    ],
 )
