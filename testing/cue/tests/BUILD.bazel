@@ -1,0 +1,18 @@
+load("@bazel_skylib//rules:diff_test.bzl", "diff_test")
+load("@rules_cue//cue:cue.bzl", "cue_exported_standalone_files")
+load(":cue-test.bzl", "cue_test_suite")
+
+package(default_testonly = 1)
+
+cue_exported_standalone_files(
+    name = "hello",
+    srcs = ["hello.cue"],
+)
+
+diff_test(
+    name = "hello-test",
+    file1 = ":hello.json",
+    file2 = "hello-golden.json",
+)
+
+cue_test_suite(name = "cue-test")
