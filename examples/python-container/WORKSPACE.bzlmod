@@ -1,0 +1,3 @@
+# With bzlmod enabled, Bazel loads this file instead of WORKSPACE and the
+# setup comes entirely from MODULE.bazel.
+workspace(name = "rules_nixpkgs_python_container_example")
