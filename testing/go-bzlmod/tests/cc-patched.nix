@@ -27,13 +27,20 @@ let
 in
 pkgs.buildEnv (
   let
-    cc = if stdenv.isDarwin then darwinCC else stdenv.cc;
+    cc = 
+      if pkgs.stdenv.hostPlatform.isDarwin 
+      then darwinCC 
+      else stdenv.cc;
+    extraPaths = 
+      if pkgs.stdenv.hostPlatform.isDarwin 
+      then [ pkgs.darwin.cctools ] 
+      else [ ];
   in
   {
     name = "bazel-${cc.name}-wrapper";
     # XXX: `gcov` is missing in `/bin`.
     #   It exists in `stdenv.cc.cc` but that collides with `stdenv.cc`.
-    paths = [ cc cc.bintools ] ++ pkgs.lib.optional pkgs.stdenv.isDarwin pkgs.darwin.cctools;
+    paths = [ cc cc.bintools ] ++ extraPaths;
     pathsToLink = [ "/bin" ];
     passthru = {
       inherit (cc) isClang targetPrefix;
