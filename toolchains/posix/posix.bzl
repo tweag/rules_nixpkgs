@@ -7,15 +7,10 @@ Rules for importing a POSIX toolchain from Nixpkgs.
 * [nixpkgs_sh_posix_configure](#nixpkgs_sh_posix_configure)
 """
 
-load(
-    "@rules_nixpkgs_core//private/cc_toolchain:lib_cc_configure.bzl",
-    "get_cpu_value",
-)
 load("@rules_nixpkgs_core//:nixpkgs.bzl", "nixpkgs_package")
 load(
     "@rules_nixpkgs_core//:util.bzl",
     "default_constraints",
-    "ensure_constraints",
     "ensure_constraints_pure",
 )
 
