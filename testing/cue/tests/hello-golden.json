@@ -1,0 +1,16 @@
+{
+    "greetings": [
+        {
+            "name": "Nix",
+            "message": "Hello, Nix!"
+        },
+        {
+            "name": "Bazel",
+            "message": "Hello, Bazel!"
+        },
+        {
+            "name": "CUE",
+            "message": "Hello, CUE!"
+        }
+    ]
+}

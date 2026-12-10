@@ -1,0 +1,21 @@
+module(name = "rules_nixpkgs_cue_testing")
+
+bazel_dep(name = "rules_nixpkgs_cue")
+local_path_override(
+    module_name = "rules_nixpkgs_cue",
+    path = "../../toolchains/cue",
+)
+
+bazel_dep(name = "rules_nixpkgs_core")
+local_path_override(
+    module_name = "rules_nixpkgs_core",
+    path = "../../core",
+)
+
+bazel_dep(name = "bazel_skylib", version = "1.9.2")
+bazel_dep(name = "rules_cue", version = "0.20.0")
+
+non_module_deps = use_extension("//:non_module_deps.bzl", "non_module_deps")
+use_repo(non_module_deps, "nixpkgs")
+use_repo(non_module_deps, "nixpkgs_cue_toolchain")
+register_toolchains("@nixpkgs_cue_toolchain//:all")

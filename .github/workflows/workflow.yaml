@@ -118,7 +118,7 @@ jobs:
 
           pushd examples/toolchains
           with_nix=( $(ls) )
-          without_nix=( cc go java )
+          without_nix=( cc cue go java )
 
           extra_bazel_flags=()
           if [[ "$(uname)" == "Darwin" ]]; then

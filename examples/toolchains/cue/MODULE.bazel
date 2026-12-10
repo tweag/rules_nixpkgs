@@ -1,0 +1,36 @@
+module(
+    name = "hello_world",
+    version = "0.0.0",
+)
+
+bazel_dep(name = "rules_nixpkgs_core")
+local_path_override(
+    module_name = "rules_nixpkgs_core",
+    path = "../../../core",
+)
+
+bazel_dep(name = "rules_nixpkgs_cue")
+local_path_override(
+    module_name = "rules_nixpkgs_cue",
+    path = "../../../toolchains/cue",
+)
+
+bazel_dep(name = "rules_cue", version = "0.20.0")
+
+nix_repo = use_extension("@rules_nixpkgs_core//extensions:repository.bzl", "nix_repo")
+nix_repo.file(
+    name = "nixpkgs",
+    file = "//:nixpkgs.nix",
+    file_deps = [
+        "//:nixpkgs.json",
+    ],
+)
+use_repo(nix_repo, "nixpkgs")
+
+cue_configure = use_extension("//:extension.bzl", "cue_configure")
+use_repo(cue_configure, "nixpkgs_cue_toolchain")
+
+cue = use_extension("@rules_cue//cue:extensions.bzl", "cue")
+cue.download(version = "v0.18.0")
+
+register_toolchains("@nixpkgs_cue_toolchain//:all")
