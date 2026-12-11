@@ -44,7 +44,7 @@ def _parse_cc_toolchain_info(content, filename):
       filename: string, The path to the `CC_TOOLCHAIN_INFO` file, used for error reporting.
 
     Returns:
-      struct, The substitutions for `@rules_nixpkgs_core//private/cc_toolchain:BUILD.tpl`.
+      struct, The substitutions for `//private/cc_toolchain:BUILD.tpl`.
     """
 
     # Parse the content of CC_TOOLCHAIN_INFO.
@@ -240,22 +240,22 @@ _nixpkgs_cc_toolchain_config = repository_rule(
         "fail_not_supported": attr.bool(),
         "cross_cpu": attr.string(),
         "_unix_cc_toolchain_config": attr.label(
-            default = Label("@rules_nixpkgs_core//private/cc_toolchain:unix_cc_toolchain_config.bzl"),
+            default = Label("//private/cc_toolchain:unix_cc_toolchain_config.bzl"),
         ),
         "_armeabi_cc_toolchain_config": attr.label(
-            default = Label("@rules_nixpkgs_core//private/cc_toolchain:armeabi_cc_toolchain_config.bzl"),
+            default = Label("//private/cc_toolchain:armeabi_cc_toolchain_config.bzl"),
         ),
         "_generate_system_module_map": attr.label(
-            default = Label("@rules_nixpkgs_core//private/cc_toolchain:generate_system_module_map.sh"),
+            default = Label("//private/cc_toolchain:generate_system_module_map.sh"),
         ),
         "_osx_cc_wrapper": attr.label(
-            default = Label("@rules_nixpkgs_core//private/cc_toolchain:osx_cc_wrapper.sh.tpl"),
+            default = Label("//private/cc_toolchain:osx_cc_wrapper.sh.tpl"),
         ),
         "_linux_cc_wrapper": attr.label(
-            default = Label("@rules_nixpkgs_core//private/cc_toolchain:linux_cc_wrapper.sh.tpl"),
+            default = Label("//private/cc_toolchain:linux_cc_wrapper.sh.tpl"),
         ),
         "_build": attr.label(
-            default = Label("@rules_nixpkgs_core//private/cc_toolchain:BUILD.tpl"),
+            default = Label("//private/cc_toolchain:BUILD.tpl"),
         ),
     },
 )
