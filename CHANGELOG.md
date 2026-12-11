@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [Unreleased]
+
+### Changed
+
+- Moved the cc toolchain templates and configuration from `rules_nixpkgs_core` into `rules_nixpkgs_cc`.
+
 ## [0.14.2] - 2026-11-27
 
 ### Fixed
