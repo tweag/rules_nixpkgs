@@ -38,9 +38,9 @@ nixpkgs_local_repository(
 # Unlike the 0.2.x line used in MODULE.bazel, 0.1.x still supports WORKSPACE.
 http_archive(
     name = "rules_cc",
-    sha256 = "b8b918a85f9144c01f6cfe0f45e4f2838c7413961a8ff23bc0c6cdf8bb07a3b6",
-    strip_prefix = "rules_cc-0.1.5",
-    urls = ["https://github.com/bazelbuild/rules_cc/releases/download/0.1.5/rules_cc-0.1.5.tar.gz"],
+    sha256 = "ea7344c3751f4dee1487423affa32e7d676095204d55709fcdc27ef78826eda3",
+    strip_prefix = "rules_cc-0.2.30",
+    urls = ["https://github.com/bazelbuild/rules_cc/releases/download/0.2.30/rules_cc-0.2.30.tar.gz"],
 )
 
 http_archive(
