@@ -10,7 +10,10 @@ filegroup(
 
 bzl_library(
     name = "cc",
-    srcs = ["cc.bzl"],
+    srcs = [
+        "cc.bzl",
+        "//private/cc_toolchain:bzl_srcs",
+    ],
     deps = [
         "@bazel_skylib//lib:new_sets",
         "@bazel_skylib//lib:paths",
