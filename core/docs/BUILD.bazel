@@ -1,0 +1,72 @@
+load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
+load("@io_bazel_stardoc//stardoc:stardoc.bzl", "stardoc")
+load("@rules_nixpkgs_docs//:stardoc.bzl", "compare_files", "copy_files")
+
+# README.md is generated from intro.md and the Stardoc output for the module
+# extensions, update it with
+#
+#   bazel run --config=bzlmod //docs:update-README.md
+#
+# Stardoc is only available in bzlmod mode (the default in core/); WORKSPACE
+# mode has to skip this package (bazel build --noenable_bzlmod
+# --deleted_packages=docs //...), see .github/build-and-test.
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files(["intro.md"])
+
+# The order of the extensions determines their order in README.md.
+_EXTENSIONS = [
+    "repository",
+    "package",
+    "rules_nixpkgs",
+]
+
+bzl_library(
+    name = "extensions",
+    srcs = ["//extensions:{}.bzl".format(extension) for extension in _EXTENSIONS],
+    deps = [
+        "//:nixpkgs",
+        "@bazel_features//:features",
+        "@bazel_skylib//lib:dicts",
+        "@bazel_skylib//lib:sets",
+    ],
+)
+
+[
+    stardoc(
+        name = extension,
+        out = "_{}.md".format(extension),
+        input = "//extensions:{}.bzl".format(extension),
+        deps = [":extensions"],
+    )
+    for extension in _EXTENSIONS
+]
+
+genrule(
+    name = "readme",
+    srcs = ["intro.md"] + ["_{}.md".format(extension) for extension in _EXTENSIONS],
+    outs = ["_README.md"],
+    cmd = "cat $(SRCS) > $@",
+    local = True,
+)
+
+copy_files(
+    name = "update-README.md",
+    data = [("_README.md", "README.md")],
+)
+
+compare_files(
+    name = "check-README.md",
+    data = [("_README.md", "//:README.md")],
+)
+
+alias(
+    name = "update-readme",
+    actual = "update-README.md",
+)
+
+alias(
+    name = "check-readme",
+    actual = "check-README.md",
+)

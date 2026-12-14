@@ -35,6 +35,7 @@ if [[ ${BZLMOD_ENABLED-} = true ]]; then
         toolchains/python
     )
     declare -ra test_dirs=(
+        core
         core/testing
         toolchains/nodejs/testing
         testing/core
@@ -77,11 +78,29 @@ fi
 run_command() {
     local -r cmd=$1
     local -r dir=$2
+    local -a flags=("${extra_flags[@]}")
+
+    # Stardoc is only available in bzlmod mode (see core/docs/BUILD.bazel),
+    # which is the default in core; ask for WORKSPACE mode explicitly.
+    if [[ $dir == core && ${BZLMOD_ENABLED-} != true ]]; then
+        flags+=(--noenable_bzlmod --deleted_packages=docs)
+    fi
+
+    # Stardoc's renderer does not build on macOS: abseil-cpp (via protobuf)
+    # requests the layering_check feature, with which clang rejects its ARM
+    # SIMD includes. The //docs checks are the only tests in core and they
+    # are platform-independent, so macOS skips them; Linux still runs them.
+    if [[ $dir == core && ${BZLMOD_ENABLED-} == true && $(uname) == Darwin ]]; then
+        if [[ $cmd == test ]]; then
+            return
+        fi
+        flags+=(--deleted_packages=docs)
+    fi
 
     echo "::group::Running \`bazel $1\` in $dir"
 
     pushd $dir >/dev/null
-    if ! bazel $1 //... "${extra_flags[@]}" ; then
+    if ! bazel $1 //... "${flags[@]}" ; then
         FAILURES+=( "$dir" )
     fi
     bazel shutdown
