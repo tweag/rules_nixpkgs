@@ -1,0 +1,7 @@
+{
+  "owner": "NixOS",
+  "repo": "nixpkgs",
+  "branch": "nixos-26.11",
+  "rev": "ddb397fda8b255035d717e1d2b9170f57a8edfc7",
+  "sha256": "0yfbj9wd1yr6njyzmhcyzfsmc669z8a501ap3364nynj9xs6pk0v"
+}

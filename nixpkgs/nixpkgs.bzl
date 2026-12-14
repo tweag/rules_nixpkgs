@@ -38,6 +38,7 @@ See [examples](/examples/toolchains) for how to use `rules_nixpkgs` with differe
 * [nixpkgs_rust_configure](#nixpkgs_rust_configure)
 * [nixpkgs_sh_posix_configure](#nixpkgs_sh_posix_configure)
 * [nixpkgs_nodejs_configure](#nixpkgs_nodejs_configure)
+* [nixpkgs_cue_configure](toolchains/cue/README.md#nixpkgs_cue_configure)
 
 ## Setup
 
