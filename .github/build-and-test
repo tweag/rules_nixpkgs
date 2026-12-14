@@ -131,7 +131,10 @@ bazel build @hello//:bin \
     || FAILURES+=( "BAZEL_NIX_CACHE publish" )
 bazel shutdown
 popd >/dev/null
-if compgen -G "${nix_cache_dir}/*.narinfo" >/dev/null; then
+
+shopt -s nullglob
+narinfo_files=("${nix_cache_dir}"/*.narinfo)
+if [[ ${#narinfo_files[@]} -gt 0 ]]; then
     write_summary '| BAZEL_NIX_CACHE publish | Pass :white_check_mark: | - |'
 else
     write_summary '| BAZEL_NIX_CACHE publish | Fail :red_circle: | - |'
