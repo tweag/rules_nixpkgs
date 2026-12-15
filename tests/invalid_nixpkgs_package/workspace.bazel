@@ -12,7 +12,7 @@ load("//nixpkgs:repositories.bzl", "rules_nixpkgs_dependencies")
 # directory where the original code lives
 [local_repository(
     name = repo,
-    path = "external/{}".format(repo),
+    path = "../{}".format(repo),
 ) for repo in [
     "rules_nixpkgs_core",
     "rules_nixpkgs_cc",

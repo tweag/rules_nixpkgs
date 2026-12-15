@@ -3,6 +3,6 @@
 pkgs.mkShellNoCC {
     nativeBuildInputs = [
        pkgs.nix
-       pkgs.bazel_7
+       pkgs.bazel_8
     ];
 }

@@ -13,8 +13,10 @@ load("@io_bazel_rules_go//go/private:platforms.bzl", "PLATFORMS")
 def _is_bzlmod_enabled():
     """Determine whether bzlmod mode is enabled."""
     # If bzlmod is enabled, then `str(Label(...))` returns a canonical label,
-    # these start with `@@`.
-    return str(Label("@rules_nixpkgs_go//:go.bzl")).startswith("@@")
+    # these start with `@@`. Bazel 8 also prints `@@` in WORKSPACE mode, so
+    # additionally require the module-repo separator (`+` in Bazel 8, `~` in 7).
+    label = str(Label("@rules_nixpkgs_go//:go.bzl"))
+    return label.startswith("@@") and ("+" in label or "~" in label)
 
 RULES_GO = "rules_go" if _is_bzlmod_enabled() else "io_bazel_rules_go"
 
@@ -137,7 +139,7 @@ def declare_toolchains(host_goos, host_goarch):
             goos = p.goos,
             goarch = p.goarch,
             sdk = "@{sdk_repo}//:go_sdk",
-            builder = "@{sdk_repo}//:builder_reset",
+            builder = "@{sdk_repo}//:builder",
             pack = "@{sdk_repo}//:pack_reset",
             link_flags = link_flags,
             cgo_link_flags = cgo_link_flags,
@@ -211,6 +213,7 @@ nixpkgs_go_toolchain = repository_rule(
 
 go_sdk_build = """
 load("@{rules_go}//go/private/rules:binary.bzl", "go_tool_binary")
+load("@{rules_go}//go/private/rules:transition.bzl", "non_go_reset_target")
 load("@{rules_go}//go/private/rules:sdk.bzl", "package_list")
 load("@{rules_go}//go/private/rules:transition.bzl", "non_go_reset_target")
 load("@{rules_go}//go:def.bzl", "go_sdk", "RULES_GO_VERSION")
@@ -246,14 +249,7 @@ go_tool_binary(
     srcs = ["@{rules_go}//go/tools/builders:builder_srcs"],
     ldflags = "-X main.rulesGoStdlibPrefix=@{rules_go}//stdlib:" if TOOL_BINARY_NEEDS_STDLIB_PREFIX else None,
     sdk = ":go_sdk",
-    # The .exe suffix is required on Windows and harmless on other platforms.
-    # Output attributes are not configurable, so we use it everywhere.
     out_pack = "pack.exe",
-)
-
-non_go_reset_target(
-    name = "builder_reset",
-    dep = ":builder",
 )
 
 non_go_reset_target(

@@ -4,6 +4,9 @@
 build --host_platform=@rules_nixpkgs_core//platforms:host
 
 common:bzlmod --enable_bzlmod
+common:bzlmod --noenable_workspace
+common:workspace --enable_workspace
+common:workspace --noenable_bzlmod
 
 # Remote Cache Configuration
 # --------------------------

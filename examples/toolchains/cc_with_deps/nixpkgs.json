@@ -2,6 +2,6 @@
   "owner": "NixOS",
   "repo": "nixpkgs",
   "branch": "25.05",
-  "rev": "11cb3517b3af6af300dd6c055aeda73c9bf52c48",
-  "sha256": "1915r28xc4znrh2vf4rrjnxldw2imysz819gzhk9qlrkqanmfsxd"
+  "rev": "c8885d2a398f53541d10ffc942829889bb43c941",
+  "sha256": "XLk/3XG8HewsCup96zvoSelliDgIY5J/uQJTBHFRLLk="
 }

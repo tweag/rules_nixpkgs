@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     flake-compat = {
       url = "github:edolstra/flake-compat";
       flake = false;
@@ -42,12 +42,13 @@
             JAVA_HOME = "${openjdk_headless}";
 
             name = "rules_nixpkgs_shell";
-            buildInputs = lib.optional pkgs.stdenv.isDarwin darwin.cctools;
+            buildInputs = lib.optional pkgs.stdenv.hostPlatform.isDarwin darwin.cctools;
             packages = [
-              bazel_7
+              bazel_8
               bazel-buildtools
               cacert
               gcc
+              less
               nix
               git
               openssh

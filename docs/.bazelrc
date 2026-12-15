@@ -1,3 +1,4 @@
 import %workspace%/../.bazelrc.remote-cache
 import %workspace%/../.bazelrc.common
+import %workspace%/../.bazelrc.external-dependency-modes
 import %workspace%/../.bazelrc.java

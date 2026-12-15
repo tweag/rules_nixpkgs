@@ -8,4 +8,4 @@ js_test(
     entry_point = ":nodejs-test.js",
 )
 
-nodejs_test_suite("nodejs-test-suite")
+nodejs_test_suite(name="nodejs-test-suite")

@@ -8,6 +8,7 @@ matrix:
   bazel:
   - 6.x
   - 7.x
+  - 8.x
 tasks:
   # XXX use testing module once all dependencies are available from the BCR
   verify_targets:

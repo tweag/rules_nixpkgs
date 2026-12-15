@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# External repositories are siblings of the main repository in the runfiles
+# tree (`external/<repo>` only exists with --legacy_external_runfiles).
+RUNFILES_ROOT=$(cd .. && pwd)
+
 ln -sf tests/invalid_nixpkgs_package/workspace.bazel WORKSPACE
 ln -sf tests/invalid_nixpkgs_package/nested-build.bazel BUILD
 
@@ -18,11 +22,11 @@ cp tests/invalid_nixpkgs_package/default.nix default.nix
 #
 # NOTE: The MacOS version of sed does not like the -i flag to appear after the
 # commands. Also, it requires a value for the suffix.
-sed -i.bak "s;COREUTILS-ABS-PATH;${PWD}/external/coreutils_static/bin/;g" default.nix
+sed -i.bak "s;COREUTILS-ABS-PATH;${RUNFILES_ROOT}/coreutils_static/bin/;g" default.nix
 
 # Bring a specific version of Nix which can be executed in the Bazel
 # linux sandbox.
-export PATH=$PWD/external/nix_2_34/bin:$PATH
+export PATH=${RUNFILES_ROOT}/nix_2_34/bin:$PATH
 
 # This is a create all directories required to run Nix locally.
 mkdir -p ${TEST_TMPDIR}/nix/{store,var/nix,etc/nix}
@@ -36,7 +40,7 @@ export NIX_CONF_DIR=${TEST_TMPDIR}/nix/etc/nix
 # string comes from the file `message.nix` which is a dependency of the
 # `nixpkgs_package` rule.
 echo '"hello world 1"' > message.nix
-bazel build //:hello-output
+bazel build --enable_workspace --noenable_bzlmod //:hello-output
 if [[ $(cat bazel-bin/hello-output.txt) != "hello world 1" ]]; then
     exit 1
 fi
@@ -46,7 +50,7 @@ fi
 # `hello.nix` file now builds a derivation creating a file with content
 # "hello world 2".
 echo '"hello world 2"' > message.nix
-bazel build //:hello-output
+bazel build --enable_workspace --noenable_bzlmod //:hello-output
 content=$(cat bazel-bin/hello-output.txt)
 if [[ $content != "hello world 2" ]]; then
     echo 'error: the content of bazel-bin/hello-output.txt must be "hello world 2" instead of' "$content"

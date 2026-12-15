@@ -71,6 +71,7 @@ else
         testing/python
     )
     declare -ra extra_flags=(
+        --config=workspace
     )
 fi
 
