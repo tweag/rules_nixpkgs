@@ -2,9 +2,11 @@ load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
 
 package(default_visibility = ["//visibility:public"])
 
+exports_files(["README.md"])
+
 filegroup(
     name = "srcs",
-    srcs = glob(["**"]) + ["//private/cc_toolchain:srcs"],
+    srcs = glob(["**"], exclude = ["bazel-*/**"]) + ["//private/cc_toolchain:srcs"],
     visibility = ["//visibility:public"],
 )
 

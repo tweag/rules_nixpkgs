@@ -1,4 +1,4 @@
-"""Defines the nix_repo module extension.
+"""Declare the Nix repositories that packages and toolchains are imported from.
 """
 
 load("@bazel_skylib//lib:dicts.bzl", "dicts")
@@ -290,6 +290,7 @@ _flake_tag = tag_class(
 
 nix_repo = module_extension(
     _nix_repo_impl,
+    doc = "Declare a Nixpkgs (or other Nix) repository to import packages from. The root module defines a repository with the `github`, `http`, `file`, `expr` or `flake` tag, other modules refer to it with the `default` tag.",
     tag_classes = {
         "default": _default_tag,
         "github": _github_tag,

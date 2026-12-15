@@ -1,35 +1,8 @@
-"""<!-- Edit the docstring in `core/nixpkgs.bzl` and run `bazel run @rules_nixpkgs_docs//:update-readme` to change this repository's `README.md`. -->
+"""Nixpkgs repository rules.
 
-# Nixpkgs rules for Bazel
-
-[![Continuous integration](https://github.com/tweag/rules_nixpkgs/actions/workflows/workflow.yaml/badge.svg?event=schedule)](https://github.com/tweag/rules_nixpkgs/actions/workflows/workflow.yaml)
-
-Use [Nix][nix] and the [Nixpkgs][nixpkgs] package set to import
-external dependencies (like system packages) into [Bazel][bazel]
-hermetically. If the version of any dependency changes, Bazel will
-correctly rebuild targets, and only those targets that use the
-external dependencies that changed.
-
-Links:
-* [Nix + Bazel = fully reproducible, incremental
-  builds][blog-bazel-nix] (blog post)
-* [Nix + Bazel][youtube-bazel-nix] (lightning talk)
-
-[nix]: https://nixos.org/nix
-[nixpkgs]: https://github.com/NixOS/nixpkgs
-[bazel]: https://bazel.build
-[blog-bazel-nix]: https://www.tweag.io/posts/2018-03-15-bazel-nix.html
-[youtube-bazel-nix]: https://www.youtube.com/watch?v=7-K_RmDasEg&t=2030s
-
-See [examples](/examples/toolchains) for how to use `rules_nixpkgs` with different toolchains.
-
-## Rules
-
-* [nixpkgs_git_repository](#nixpkgs_git_repository)
-* [nixpkgs_http_repository](#nixpkgs_http_repository)
-* [nixpkgs_local_repository](#nixpkgs_local_repository)
-* [nixpkgs_package](#nixpkgs_package)
-* [nixpkgs_flake_package](#nixpkgs_flake_package)
+These are the building blocks of the `nix_repo`, `nix_pkg` and `rules_nixpkgs`
+module extensions in `//extensions` (see `README.md`) and of the `WORKSPACE`
+rules in the top-level `nixpkgs/` directory (see the top-level `README.md`).
 """
 
 load(
