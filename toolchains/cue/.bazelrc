@@ -1,0 +1,7 @@
+# Skip docs directories in bzlmod mode. Stardoc is not yet bzlmod compatible.
+build:bzlmod --deleted_packages=docs
+
+import %workspace%/../../.bazelrc.remote-cache
+import %workspace%/../../.bazelrc.common
+import %workspace%/../../.bazelrc.cc
+import %workspace%/../../.bazelrc.java
