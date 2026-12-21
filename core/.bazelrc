@@ -1,2 +1,14 @@
 import %workspace%/../.bazelrc.remote-cache
 import %workspace%/../.bazelrc.common
+
+# bzlmod is the primary setup for the core module (the docs targets in
+# //docs are bzlmod-only). WORKSPACE mode still works, but needs to be
+# requested explicitly, and cannot load //docs:
+#
+#   bazel test --noenable_bzlmod --deleted_packages=docs //...
+common --enable_bzlmod
+common --experimental_isolated_extension_usages
+
+# Stardoc's renderer is a JVM tool; the JDK of the dev shell (openjdk-headless)
+# lacks lib/jrt-fs.jar, which rules_java needs to use a local JDK.
+build --tool_java_runtime_version=remotejdk_21

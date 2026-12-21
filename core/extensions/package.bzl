@@ -1,4 +1,4 @@
-"""Defines the nix_pkg module extension.
+"""Import Nixpkgs packages as external repositories.
 """
 
 load("@bazel_skylib//lib:dicts.bzl", "dicts")
@@ -271,15 +271,9 @@ For common use cases we provide filegroups that expose certain files as targets:
   <dd>All <code>.h</code>, <code>.hh</code>, <code>.hpp</code> and <code>.hxx</code> files that can be found in subdirectories of <code>include/</code>.</dd>
 </dl>
 
-If you need different files from the nix package, you can reference them like this:
-```
-package(default_visibility = [ "//visibility:public" ])
-filegroup(
-    name = "our-docs",
-    srcs = glob(["share/doc/ourpackage/**/*"]),
-)
-```
-See the bazel documentation of [`filegroup`](https://docs.bazel.build/versions/master/be/general.html#filegroup) and [`glob`](https://docs.bazel.build/versions/master/be/functions.html#glob).
+If you need different files from the nix package, write a `BUILD` file that
+globs them, see the [`build_file`](https://github.com/tweag/rules_nixpkgs/blob/master/README.md#nixpkgs_package-build_file)
+attribute of `nixpkgs_package` for an example.
 Specify at most one of `build_file` or `build_file_content`.
 """,
         mandatory = False,
@@ -344,6 +338,7 @@ _expr_tag = tag_class(
 
 nix_pkg = module_extension(
     _nix_pkg_impl,
+    doc = "Import Nixpkgs packages as external repositories, named after their attribute path unless `name` is given.",
     tag_classes = {
         "default": _default_tag,
         "attr": _attr_tag,
