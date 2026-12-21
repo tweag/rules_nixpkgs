@@ -13,14 +13,15 @@ def nixpkgs_repositories(*, bzlmod):
         name = "nixpkgs_config_cc",
         repository = "@nixpkgs",
         register = not bzlmod,
+        cc_std = "c++17",
     )
 
     nixpkgs_java_configure(
         name = "nixpkgs_java_runtime",
-        attribute_path = "jdk11.home",
+        attribute_path = "jdk17.home",
         repository = "@nixpkgs",
         toolchain = True,
         register = not bzlmod,
         toolchain_name = "nixpkgs_java",
-        toolchain_version = "11",
+        toolchain_version = "17",
     )

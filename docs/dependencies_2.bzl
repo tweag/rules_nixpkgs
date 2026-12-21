@@ -10,7 +10,7 @@ load("@rules_sh//sh:repositories.bzl", "rules_sh_dependencies")
 load("@rules_sh//sh:posix.bzl", "sh_posix_configure")
 load("@rules_nixpkgs_posix//:posix.bzl", "nixpkgs_sh_posix_configure")
 load("@rules_nixpkgs_cc//:cc.bzl", "nixpkgs_cc_configure")
-load("@rules_java//java:repositories.bzl", "rules_java_dependencies", "rules_java_toolchains")
+load("@rules_java//java:repositories.bzl", "rules_java_toolchains")
 load("@io_bazel_stardoc//:setup.bzl", "stardoc_repositories")
 
 def docs_dependencies_2():
@@ -29,14 +29,12 @@ def docs_dependencies_2():
         repository = "@nixpkgs",
     )
 
-    rules_java_dependencies()
-
     nixpkgs_java_configure(
-        attribute_path = "jdk11.home",
+        attribute_path = "jdk17.home",
         repository = "@nixpkgs",
         toolchain = True,
         toolchain_name = "nixpkgs_java",
-        toolchain_version = "11",
+        toolchain_version = "17",
     )
 
     rules_java_toolchains()

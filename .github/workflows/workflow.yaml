@@ -81,6 +81,9 @@ jobs:
         os:
           - ubuntu-latest
           - macos-15
+        externalDependencyMode:
+          - workspace
+          - bzlmod
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -103,17 +106,28 @@ jobs:
           docker-images: true
           swap-storage: true
       - name: Build & test
+        env:
+          EXTERNAL_DEPENDENCY_MODE: ${{ matrix.externalDependencyMode }}
         run: |
-          skip() {
-            echo "Will skip $(head -n1 $2/README.md) ${1%_nix} Nix"
-            local p="$1[@]"
-            read -a ${1} <<< $(echo ${!p//$2})
+          should_run_test() {
+            if [[ -f skip-on-ci ]]; then
+              echo "Skipping $example_name"
+              return 1
+            elif [[ "$EXTERNAL_DEPENDENCY_MODE" == "workspace" && ! -f WORKSPACE ]]; then
+                echo "Skipping $example_name in workspace mode because WORKSPACE file is missing"
+                return 1
+            elif [[ "$EXTERNAL_DEPENDENCY_MODE" == "bzlmod" && ! -f MODULE.bazel ]]; then
+                echo "Skipping $example_name in bzlmod mode because MODULE.bazel file is missing"
+                return 1
+            else
+                return 0
+            fi
           }
-
+          
           pushd examples/cc-template
           echo
-          echo "::group::Running $(head -n1 README.md) with Nix, bzlmod"
-          nix develop --command bazel run --enable_bzlmod //src:hello-world
+          echo "::group::Running $(head -n1 README.md) with Nix, ${EXTERNAL_DEPENDENCY_MODE}"
+          nix develop --command bazel run --config=${EXTERNAL_DEPENDENCY_MODE} //src:hello-world
           popd
 
           pushd examples/toolchains
@@ -127,43 +141,46 @@ jobs:
           for dir in "${with_nix[@]}"; do
               pushd "$dir"
               echo
-              example_name="$(head -n1 README.md) with Nix"
-              if [[ -f skip-on-ci ]]; then
-                  echo "Skipping $example_name"
-                  popd
-                  continue
-              else
-                  echo "::group::Running $example_name"
-                  bazel_cmd="bazel run --config=nix ${extra_bazel_flags[@]} :hello"
-                  echo "Running: $bazel_cmd"
-                  nix-shell --pure --keep GITHUB_STEP_SUMMARY --keep GITHUB_REPOSITORY --keep BZLMOD_ENABLED --keep BAZEL_NIX_REMOTE --command "$bazel_cmd"
-                  # TODO: all toolchains should run without Nixpkgs
+              example_name="$(head -n1 README.md)"
+              if should_run_test; then
+                echo "::group::Running $example_name with Nix"
+                bazel_cmd="bazel run --config=nix --config=${EXTERNAL_DEPENDENCY_MODE} ${extra_bazel_flags[@]} :hello"
+                echo "Running: $bazel_cmd"
+                nix-shell --pure --keep GITHUB_STEP_SUMMARY --keep GITHUB_REPOSITORY --keep BAZEL_NIX_REMOTE --command "$bazel_cmd"
+                # TODO: all toolchains should run without Nixpkgs
               fi
               popd
           done
           for dir in "${without_nix[@]}"; do
               pushd "$dir"
               echo
-              echo "::group::Running $(head -n1 README.md) without Nix"
-              bazel_cmd="bazel run ${extra_bazel_flags[@]} :hello"
-              echo "Running: $bazel_cmd"
-              eval "$bazel_cmd"
+              example_name="$(head -n1 README.md)"
+              if should_run_test; then
+                echo "::group::Running $example_name without Nix"
+                bazel_cmd="bazel run --config=${EXTERNAL_DEPENDENCY_MODE} ${extra_bazel_flags[@]} :hello"
+                echo "Running: $bazel_cmd"
+                eval "$bazel_cmd"
+              fi
               popd
           done
 
           popd
 
       - name: Build bazel-nix-python-container with Nix
+        env:
+          EXTERNAL_DEPENDENCY_MODE: ${{ matrix.externalDependencyMode }}
         if: ${{ runner.os == 'Linux' }}
         working-directory: examples/python-container
         run: |
-          nix-shell --pure --run "bazel build :hello_image"
+          nix-shell --pure --run "bazel build --config=${EXTERNAL_DEPENDENCY_MODE} :hello_image"
 
       - name: Run bazel-nix-flakes-example with Nix
+        env:
+          EXTERNAL_DEPENDENCY_MODE: ${{ matrix.externalDependencyMode }}
         if: ${{ runner.os == 'Linux' }}
         working-directory: examples/flakes
         run: |
-          nix-shell --pure --run "bazel run :hello"
+          nix-shell --pure --run "bazel run --config=${EXTERNAL_DEPENDENCY_MODE} :hello"
 
   all_ci_tests:
     runs-on: ubuntu-latest

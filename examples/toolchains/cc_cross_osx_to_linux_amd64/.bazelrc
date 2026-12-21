@@ -1,4 +1,5 @@
 import %workspace%/../../../.bazelrc.remote-cache
+import %workspace%/../../../.bazelrc.external-dependency-modes
 
 build --incompatible_enable_cc_toolchain_resolution
 build:nix --host_platform=@rules_nixpkgs_core//platforms:host

@@ -103,7 +103,7 @@ let
       pkgs.buildEnv (
         let
           cc =
-            if !stdenv.isDarwin then
+            if !stdenv.hostPlatform.isDarwin then
               stdenv.cc
             else if pkgs.lib.versionOlder pkgs.lib.version "24.11pre" then
               oldDarwinCC
@@ -116,14 +116,14 @@ let
             cc
             cc.cc
             cc.bintools
-          ] ++ pkgs.lib.optional pkgs.stdenv.isDarwin pkgs.darwin.sigtool;
+          ] ++ pkgs.lib.optional pkgs.stdenv.hostPlatform.isDarwin pkgs.darwin.sigtool;
           pathsToLink = [ "/bin" ];
           passthru = {
             inherit (cc) isClang targetPrefix;
             orignalName = cc.name;
           };
         }
-        // (pkgs.lib.optionalAttrs pkgs.stdenv.isDarwin {
+        // (pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
           # only add tools from darwin.cctools, but don't overwrite existing tools
           postBuild = ''
             ln -sf ${installNameToolResign}/bin/install_name_tool_resign $out/bin/install_name_tool_resign
@@ -265,7 +265,7 @@ pkgs.runCommand "bazel-${cc.orignalName or cc.name}-toolchain"
         add_linker_option_if_supported -Wl,-z,relro,-z,now -z
       )
       ${
-        if stdenv.isDarwin then "-undefined dynamic_lookup -headerpad_max_install_names" else "-B${cc}/bin"
+        if stdenv.hostPlatform.isDarwin then "-undefined dynamic_lookup -headerpad_max_install_names" else "-B${cc}/bin"
       }
       $(
         # Have gcc return the exit code from ld.
@@ -274,11 +274,11 @@ pkgs.runCommand "bazel-${cc.orignalName or cc.name}-toolchain"
     )
     LINK_LIBS=(
       ${
-        # Use stdenv.isDarwin as a marker instead of cc.isClang because
+        # Use stdenv.hostPlatform.isDarwin as a marker instead of cc.isClang because
         # we might have usecases with stdenv with clang and libstdc++.
         # On Darwin libstdc++ is not available, so it's safe to assume that
         # everybody use libc++ from LLVM.
-        if stdenv.isDarwin then "-lc++" else "-lstdc++"
+        if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++"
       }
       -lm
     )
@@ -308,7 +308,7 @@ pkgs.runCommand "bazel-${cc.orignalName or cc.name}-toolchain"
     )
     OPT_LINK_FLAGS=(
       ${
-        if stdenv.isDarwin then "" else "$(add_linker_option_if_supported -Wl,--gc-sections -gc-sections)"
+        if stdenv.hostPlatform.isDarwin then "" else "$(add_linker_option_if_supported -Wl,--gc-sections -gc-sections)"
       }
     )
     UNFILTERED_COMPILE_FLAGS=(
@@ -328,10 +328,10 @@ pkgs.runCommand "bazel-${cc.orignalName or cc.name}-toolchain"
     )
     DBG_COMPILE_FLAGS=(-g)
     COVERAGE_COMPILE_FLAGS=(
-      ${if stdenv.isDarwin then "-fprofile-instr-generate -fcoverage-mapping" else "--coverage"}
+      ${if stdenv.hostPlatform.isDarwin then "-fprofile-instr-generate -fcoverage-mapping" else "--coverage"}
     )
     COVERAGE_LINK_FLAGS=(
-      ${if stdenv.isDarwin then "-fprofile-instr-generate" else "--coverage"}
+      ${if stdenv.hostPlatform.isDarwin then "-fprofile-instr-generate" else "--coverage"}
     )
     SUPPORTS_START_END_LIB=(
       $(

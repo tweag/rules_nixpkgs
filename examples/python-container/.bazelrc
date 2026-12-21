@@ -1,3 +1,4 @@
 import %workspace%/../../.bazelrc.remote-cache
+import %workspace%/../../.bazelrc.external-dependency-modes
 
 build --host_platform=@rules_nixpkgs_core//platforms:host

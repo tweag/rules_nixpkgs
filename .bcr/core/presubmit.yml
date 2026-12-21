@@ -5,6 +5,7 @@ bcr_test_module:
     bazel:
       - "6.x"
       - "7.x"
+      - "8.x"
   tasks:
     run_tests:
       name: "Run test module"
