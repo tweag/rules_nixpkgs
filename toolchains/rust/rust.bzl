@@ -1,6 +1,6 @@
 """<!-- Edit the docstring in `toolchains/rust/rust.bzl` and run `bazel run //docs:update-README.md` to change this repository's `README.md`. -->
 
-Rules for importing a Rust, rustfmt and rust_analyzer toolchains from Nixpkgs.
+Rules for importing Rust, Cargo, Clippy, rustdoc, rustfmt and rust_analyzer toolchains from Nixpkgs.
 
 # Rules
 
@@ -33,6 +33,12 @@ let
           '';
         }}
       else pkgs.rustc;
+    # rust-analyzer reads the sources of the standard library from the
+    # `rust-src` layout of a sysroot.
+    rust-src = pkgs.runCommand "rust-src" {{}} ''
+      mkdir -p $out/lib/rustlib/src/rust
+      ln -s ${{pkgs.rustPlatform.rustLibSrc}} $out/lib/rustlib/src/rust/library
+    '';
     binary-ext = "";
     staticlib-ext = ".a";
     dylib-ext = if os == "macos" then ".dylib" else ".so";
@@ -41,7 +47,7 @@ pkgs.buildEnv {{
     extraOutputsToInstall = ["out" "bin" "lib"];
     ignoreCollisions = true;
     name = "bazel-rust-toolchain";
-    paths = [ rustc (pkgs.rustc.unwrapped or null) pkgs.rustfmt pkgs.rust-analyzer pkgs.cargo pkgs.clippy ];
+    paths = [ rustc (pkgs.rustc.unwrapped or null) pkgs.rustfmt pkgs.rust-analyzer pkgs.cargo pkgs.clippy rust-src ];
     postBuild = ''
         cat <<EOF > $out/BUILD
         filegroup(
@@ -53,6 +59,12 @@ pkgs.buildEnv {{
         filegroup(
             name = "rustc_srcs",
             srcs = glob(["lib/rustlib/rustc-src/**"]),
+            visibility = ["//visibility:public"]
+        )
+
+        filegroup(
+            name = "rust_src",
+            srcs = glob(["lib/rustlib/src/rust/library/**"]),
             visibility = ["//visibility:public"]
         )
 
@@ -83,6 +95,12 @@ pkgs.buildEnv {{
         filegroup(
             name = "clippy_driver",
             srcs = ["bin/clippy-driver"],
+            visibility = ["//visibility:public"],
+        )
+
+        filegroup(
+            name = "cargo_clippy",
+            srcs = ["bin/cargo-clippy"],
             visibility = ["//visibility:public"],
         )
 
@@ -127,15 +145,20 @@ pkgs.buildEnv {{
             visibility = ["//visibility:public"],
         )
 
-        load('@rules_rust//rust:toolchain.bzl', 'rust_toolchain', 'rustfmt_toolchain', 'rust_analyzer_toolchain')
+        load('@rules_rust//cargo:defs.bzl', 'cargo_toolchain')
+        load(
+            '@rules_rust//rust:toolchain.bzl',
+            'clippy_toolchain',
+            'rust_analyzer_toolchain',
+            'rust_toolchain',
+            'rustdoc_toolchain',
+            'rustfmt_toolchain',
+        )
         rust_toolchain(
             name = "rust_nix_impl",
-            rust_doc = ":rust_doc",
             rust_std = ":rust_std",
             rustc = ":rustc",
             rustfmt = ":rustfmt",
-            cargo = ":cargo",
-            clippy_driver = ":clippy_driver",
             rustc_lib = ":rustc_lib",
             binary_ext = "${{binary-ext}}",
             staticlib_ext = "${{staticlib-ext}}",
@@ -144,20 +167,49 @@ pkgs.buildEnv {{
             target_triple = "${{target-triple}}",
             default_edition = "{default_edition}",
             stdlib_linkflags = {stdlib_linkflags},
+            version = "${{pkgs.rustc.version}}",
+            visibility = ["//visibility:public"],
+        )
+
+        cargo_toolchain(
+            name = "cargo_nix_impl",
+            cargo = ":cargo",
+            version = "${{pkgs.cargo.version}}",
+            visibility = ["//visibility:public"],
+        )
+
+        # Clippy, rustdoc and rust-analyzer load the libraries of the `rustc`
+        # they were built with, so each derives its sysroot from the Rust
+        # toolchain above.
+        clippy_toolchain(
+            name = "clippy_nix_impl",
+            clippy_driver = ":clippy_driver",
+            cargo_clippy = ":cargo_clippy",
+            rust_toolchain = ":rust_nix_impl",
+            visibility = ["//visibility:public"],
+        )
+
+        rustdoc_toolchain(
+            name = "rustdoc_nix_impl",
+            rustdoc = ":rust_doc",
+            rust_toolchain = ":rust_nix_impl",
             visibility = ["//visibility:public"],
         )
 
         rustfmt_toolchain(
             name = "rustfmt_nix_impl",
             rustfmt = ":rustfmt",
+            rustc = ":rustc",
+            rustc_lib = ":rustc_lib",
             visibility = ["//visibility:public"],
         )
 
         rust_analyzer_toolchain(
             name = "rust_analyzer_nix_impl",
+            rust_analyzer = ":rust_analyzer",
             proc_macro_srv = ":rust-analyzer-proc-macro-srv",
-            rustc = ":rustc",
-            rustc_srcs = ":rustc_srcs",
+            rust_src = ":rust_src",
+            rust_toolchain = ":rust_nix_impl",
             visibility = ["//visibility:public"],
         )
         EOF
@@ -169,7 +221,30 @@ _rust_nix_toolchain = """
 toolchain(
     name = "rust_nix",
     toolchain = "@{toolchain_repo}//:rust_nix_impl",
-    toolchain_type = "@rules_rust//rust:toolchain",
+    toolchain_type = "@rules_rust//rust:toolchain_type",
+    exec_compatible_with = {exec_constraints},
+    target_compatible_with = {target_constraints},
+)
+
+toolchain(
+    name = "cargo_nix",
+    toolchain = "@{toolchain_repo}//:cargo_nix_impl",
+    toolchain_type = "@rules_rust//cargo:toolchain_type",
+    exec_compatible_with = {exec_constraints},
+)
+
+toolchain(
+    name = "clippy_nix",
+    toolchain = "@{toolchain_repo}//:clippy_nix_impl",
+    toolchain_type = "@rules_rust//rust/clippy:toolchain_type",
+    exec_compatible_with = {exec_constraints},
+    target_compatible_with = {target_constraints},
+)
+
+toolchain(
+    name = "rustdoc_nix",
+    toolchain = "@{toolchain_repo}//:rustdoc_nix_impl",
+    toolchain_type = "@rules_rust//rust/rustdoc:toolchain_type",
     exec_compatible_with = {exec_constraints},
     target_compatible_with = {target_constraints},
 )
@@ -250,4 +325,9 @@ def nixpkgs_rust_configure(
         target_constraints = target_constraints,
     )
     if register:
-        native.register_toolchains("@{}_toolchain//:rust_nix".format(name))
+        native.register_toolchains(
+            "@{}_toolchain//:rust_nix".format(name),
+            "@{}_toolchain//:cargo_nix".format(name),
+            "@{}_toolchain//:clippy_nix".format(name),
+            "@{}_toolchain//:rustdoc_nix".format(name),
+        )
